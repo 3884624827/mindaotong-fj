@@ -14,7 +14,7 @@ import {
   runWithConcurrency,
 } from '../server/patrol.mjs';
 
-const FEED_FILTER_VERSION = 5;
+const FEED_FILTER_VERSION = 6;
 const CITY_NAMES = ['福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'];
 
 const COUNSELOR_PATROL_IDS = [
@@ -50,7 +50,7 @@ const COUNSELOR_PATROL_IDS = [
 const DIRECT_COUNSELOR_TITLE_REGEX = /辅导员|学生工作|学工部|学工处|书院导师/;
 const COLLEGE_ORG_REGEX = /大学|学院|高职|高等专科|省属事业单位公开招聘/;
 const NON_COUNSELOR_ONLY_TITLE_REGEX =
-  /副院长|院长|系主任|学系主任|学科带头人|学术带头人|博士后|科研助理|实验员|实验技术|图书|档案|财务|会计|审计|校医|医护|后勤|基建|保卫|宿管|银龄|附属.*医院|第一医院|第二医院|附属中学|附中|附小|幼儿园|继续教育学院|国际教育学院.*教师|自然科学类|(?:英语|法学|会计|数学|物理|体育|音乐|美术|计算机|公共卫生|华文学院).*教师|工程技术系列|委托型项目制|专任教师招聘|具有博士学位教师|博士高层次人才|高层次人才拟聘|拟聘.*公示|资格复审|中学|小学|国资委|卫健|气象局|城建|集团|公司|人才招聘网['"]?$/i;
+  /副院长|院长|系主任|学系主任|学科带头人|学术带头人|博士后|科研助理|实验员|实验技术|图书|档案|财务|会计|审计|校医|医护|后勤|基建|保卫|宿管|银龄|附属.*医院|第一医院|第二医院|附属中学|附中|附小|幼儿园|继续教育学院|国际教育学院.*教师|自然科学类|(?:英语|法学|会计|数学|物理|体育|音乐|美术|计算机|公共卫生|华文学院).*教师|工程技术系列|委托型项目制|专任教师招聘|具有博士学位教师|博士高层次人才|高层次人才拟聘|拟聘.*公示|拟录用|体检.*名单|面试报到|面试事宜|笔试有关事宜|附件：|\.pdf$|资格复审|2025年|中学|小学|国资委|卫健|气象局|城建|集团|公司|人才招聘网['"]?$/i;
 
 const OUT_OF_FUJIAN_PROVINCE_REGEX =
   /广东|广州|深圳|佛山|东莞|珠海|惠州|湛江|肇庆|浙江|杭州|宁波|温州|嘉兴|绍兴|江苏|南京|苏州|无锡|常州|上海|北京|天津(?!大学福州)|重庆|四川|成都|绵阳|湖北|武汉|湖南|长沙|河南|郑州|山东|济南|青岛|烟台|陕西|西安|安徽|合肥|江西|南昌|赣州|广西|南宁|桂林|海南|海口|三亚|云南|昆明|贵州|贵阳|辽宁|大连|沈阳|吉林|长春|黑龙江|哈尔滨|河北|石家庄|山西|太原|内蒙古|新疆|甘肃|兰州|宁夏|青海/;
@@ -90,7 +90,7 @@ function normalizeDateToken(y, m, d) {
 
 function extractDeadlineFromBody(bodyText) {
   const regex =
-    /(?:截止(?:时间|日期)?|报名时间|截至|前将|于)[^。；\n]{0,36}?(202[6-9])\s*[年./-]\s*(1[0-2]|0?[1-9])\s*[月./-]\s*([12]\d|3[01]|0?[1-9])(?!\d)\s*日?/;
+    /(?:截止(?:时间|日期)?|报名时间|报名截至|截至|前将(?:报名|应聘))[^。；\n]{0,38}?(202[6-9])\s*[年./-]\s*(1[0-2]|0?[1-9])\s*[月./-]\s*([12]\d|3[01]|0?[1-9])(?!\d)\s*日?/;
   const m = bodyText.match(regex);
   if (!m) return undefined;
   return normalizeDateToken(m[1], m[2], m[3]);
@@ -134,6 +134,7 @@ async function inspectCandidatePage(cand) {
     const childCounselorLinks = subExtracted.links
       .filter((sub) => {
         if (!DIRECT_COUNSELOR_TITLE_REGEX.test(sub.title)) return false;
+        if (NON_COUNSELOR_ONLY_TITLE_REGEX.test(sub.title)) return false;
         if (OUT_OF_FUJIAN_PROVINCE_REGEX.test(sub.title)) return false;
         if (FUJIAN_GEO_OR_SCHOOL_REGEX.test(sub.title)) return true;
         if (parentSchool && sub.title.includes(parentSchool)) return true;
@@ -237,6 +238,7 @@ async function main() {
     });
   }
 
+  const todayIso = nowIso.slice(0, 10);
   const toVerify = candidates.slice(0, 28);
   console.log(`[CloudPatrol-CounselorOnly] Deep-checking ${toVerify.length} candidate university pages...`);
 
@@ -250,14 +252,23 @@ async function main() {
       let childDeadline;
       const detailCheck = await inspectCandidatePage({ lk: child });
       if (detailCheck.deadlineDate) childDeadline = detailCheck.deadlineDate;
+      if (childDeadline && childDeadline < todayIso) {
+        console.log(`    [SKIP expired ${childDeadline}] ${child.title}`);
+        continue;
+      }
+      if (/^已下线\s*/.test(child.title) && !childDeadline) {
+        console.log(`    [SKIP offline] ${child.title}`);
+        continue;
+      }
+      const cleanedChildTitle = child.title.replace(/^已下线\s*/, '').trim();
       console.log(
-        `    [KEEP child-counselor] ${child.title}${childDeadline ? ` (deadline: ${childDeadline})` : ''}`,
+        `    [KEEP child-counselor] ${cleanedChildTitle}${childDeadline ? ` (deadline: ${childDeadline})` : ''}`,
       );
       discovered.push({
         sourceId: res.sourceId,
         sourceName: res.sourceName,
-        city: inferCity(child.title, res.city),
-        title: child.title,
+        city: inferCity(cleanedChildTitle, res.city),
+        title: cleanedChildTitle,
         url: child.url,
         publishedDate: child.publishedDate || lk.publishedDate,
         deadlineDate: childDeadline,

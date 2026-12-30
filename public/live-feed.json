@@ -1,10 +1,221 @@
 {
-  "filterVersion": 4,
-  "updatedAt": "2026-12-30T08:32:00.488Z",
+  "filterVersion": 5,
+  "updatedAt": "2026-12-30T08:35:29.312Z",
   "checkedCount": 27,
-  "reachableCount": 15,
-  "totalItems": 0,
-  "items": [],
+  "reachableCount": 19,
+  "totalItems": 13,
+  "items": [
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "已下线 福州外语外贸学院2027年辅导员招聘公告 12-21发布 共1个职位 招若干人 福建 - 福州",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/454502.html",
+      "publishedDate": "12-21",
+      "deadlineDate": "2027-01-05",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学2027年度辅导员招聘面试报到安排的通知",
+      "url": "https://jobs.xmu.edu.cn/info/1032/24049.htm",
+      "publishedDate": "2026-11-19",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学2027年度辅导员招聘面试事宜的通知",
+      "url": "https://jobs.xmu.edu.cn/info/1032/24039.htm",
+      "publishedDate": "2026-11-16",
+      "deadlineDate": "2026-11-16",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学2027年度辅导员招聘笔试有关事宜的通知",
+      "url": "https://jobs.xmu.edu.cn/info/1032/23969.htm",
+      "publishedDate": "2026-10-26",
+      "deadlineDate": "2026-10-26",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "厦门大学2027年度辅导员招聘启事",
+      "url": "https://jobs.xmu.edu.cn/info/1031/23859.htm",
+      "publishedDate": "2026-10-09",
+      "deadlineDate": "2026-08-01",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "已下线 仰恩大学2026年辅导员招聘启事 07-17发布 共1个职位 招9人 福建 - 泉州",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/416420.html",
+      "publishedDate": "07-17",
+      "deadlineDate": "2026-07-27",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学 · 附件：厦门大学2026年度党政管理人员和辅导员招聘拟录用人选名单（二）.pdf",
+      "url": "https://jobs.xmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2079750945&wbfileid=F4BBA7D7891163AED044C533B4F190F9",
+      "publishedDate": "2026-06-11",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学2026年度党政管理人员和辅导员招聘拟录用人选的公示（二）",
+      "url": "https://jobs.xmu.edu.cn/info/1032/23519.htm",
+      "publishedDate": "2026-06-11",
+      "deadlineDate": "2026-06-11",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学 · 附件：厦门大学2026年度党政管理人员和辅导员招聘拟录用人选名单.pdf",
+      "url": "https://jobs.xmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2079750945&wbfileid=0B995A4AA6931589996AEB414D8649EB",
+      "publishedDate": "2026-04-27",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于厦门大学2026年度党政管理人员和辅导员招聘拟录用人选的公示（一）",
+      "url": "https://jobs.xmu.edu.cn/info/1032/23349.htm",
+      "publishedDate": "2026-04-27",
+      "deadlineDate": "2026-04-27",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于公布厦门大学 · 附件：厦门大学2026年度党政管理人员和辅导员招聘体检人员名单.pdf",
+      "url": "https://jobs.xmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2079750945&wbfileid=A9AFFAD0486E640513B2C0359CE37DEE",
+      "publishedDate": "2026-04-03",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9qb2JzLn",
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于公布厦门大学2026年度党政管理人员和辅导员招聘体检名单...",
+      "url": "https://jobs.xmu.edu.cn/info/1032/23269.htm",
+      "publishedDate": "2026-04-03",
+      "deadlineDate": "2026-04-03",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "已下线 福州理工学院2025年辅导员招聘计划 2025-02-10发布 共1个职位 招10人 福建 - 福州",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/290739.html",
+      "publishedDate": "2025-02-10",
+      "roleTag": "辅导员专项公告",
+      "discoveredAt": "2026-12-30T08:35:29.312Z",
+      "matchedKeywords": [
+        "辅导员"
+      ]
+    }
+  ],
   "hubStatuses": [
     {
       "sourceId": "src-fjsrs-sy",
@@ -36,7 +247,7 @@
       "examTrack": "高校辅导员",
       "url": "https://www.gaoxiaojob.com/",
       "status": "ok",
-      "foundCount": 0
+      "foundCount": 3
     },
     {
       "sourceId": "src-fj99-sy",
@@ -60,9 +271,8 @@
       "sourceName": "厦门大学人才招聘网 / 人事处",
       "examTrack": "高校辅导员",
       "url": "https://jobs.xmu.edu.cn/",
-      "status": "error",
-      "foundCount": 0,
-      "message": "连接受限 (ETIMEDOUT)"
+      "status": "ok",
+      "foundCount": 10
     },
     {
       "sourceId": "src-fzu",
@@ -86,9 +296,9 @@
       "sourceName": "天津大学福州国际联合学院",
       "examTrack": "高校辅导员",
       "url": "https://fz.tju.edu.cn/",
-      "status": "error",
+      "status": "empty",
       "foundCount": 0,
-      "message": "连接受限 (ETIMEDOUT)"
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
     },
     {
       "sourceId": "src-fjnu",
@@ -121,9 +331,8 @@
       "sourceName": "闽南师范大学人事处",
       "examTrack": "高校辅导员",
       "url": "https://rsc.mnnu.edu.cn/",
-      "status": "error",
-      "foundCount": 0,
-      "message": "连接受限 (ETIMEDOUT)"
+      "status": "ok",
+      "foundCount": 0
     },
     {
       "sourceId": "src-fjut",
@@ -227,9 +436,8 @@
       "sourceName": "福州工商学院官网 / 人事处",
       "examTrack": "高校辅导员",
       "url": "https://rsc.fzgsxy.edu.cn/",
-      "status": "error",
-      "foundCount": 0,
-      "message": "连接受限 (ETIMEDOUT)"
+      "status": "ok",
+      "foundCount": 0
     },
     {
       "sourceId": "src-yeu",
