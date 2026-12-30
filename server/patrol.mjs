@@ -1,12 +1,18 @@
-import { detectAntiBotChallenge, extractAnnouncementLinks } from './parsers.mjs';
+import {
+  decodeHtmlBuffer,
+  detectAntiBotChallenge,
+  extractAnnouncementLinks,
+} from './parsers.mjs';
 
 export const DEFAULT_PATROL_SOURCE_IDS = [
+  'src-gaoxiaojob',
+  'src-gaoxiaojob-fj',
   'src-fjgwy',
   'src-fjsrs-sy',
   'src-fj99-sy',
   'src-fjksbm',
   'src-hxrc',
-  'src-gaoxiaojob',
+  'src-fzrsrc',
   'src-fzrsj',
   'src-xmrsj',
   'src-qzrsj',
@@ -91,13 +97,20 @@ export async function inspectSingleSource(source, globalKeywords, fetchImpl = fe
   try {
     const response = await fetchImpl(source.url, {
       method: 'GET',
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(12000),
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; MinDaoTong-Patrol/2.0)',
-        Accept: 'text/html,application/xhtml+xml',
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
       },
     });
-    const html = await response.text();
+    const html = response.arrayBuffer
+      ? decodeHtmlBuffer(
+          await response.arrayBuffer(),
+          response.headers?.get?.('content-type') || '',
+        )
+      : await response.text();
     if (detectAntiBotChallenge(response.status, html)) {
       return {
         sourceId: source.id,
@@ -121,7 +134,9 @@ export async function inspectSingleSource(source, globalKeywords, fetchImpl = fe
       };
     }
 
-    const extracted = extractAnnouncementLinks(html, source.url, keywords);
+    const extracted = extractAnnouncementLinks(html, source.url, keywords, {
+      mustMatchFujian: Boolean(source.mustMatchFujian),
+    });
     return {
       sourceId: source.id,
       sourceName: source.name,

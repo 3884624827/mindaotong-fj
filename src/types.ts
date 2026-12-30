@@ -165,6 +165,40 @@ export interface OfficialSource {
   url: string;
   description: string;
   keywords: string[];
+  mustMatchFujian?: boolean;
+  isCoreHub?: boolean;
+}
+
+export interface CloudFeedItem {
+  id: string;
+  sourceId: string;
+  sourceName: string;
+  examTrack: ExamTrack;
+  city: string;
+  title: string;
+  url: string;
+  publishedDate?: string;
+  discoveredAt: string;
+  matchedKeywords: string[];
+}
+
+export interface CloudFeedHubStatus {
+  sourceId: string;
+  sourceName: string;
+  examTrack: ExamTrack;
+  url: string;
+  status: 'ok' | 'empty' | 'blocked' | 'error';
+  foundCount: number;
+  message?: string;
+}
+
+export interface CloudLiveFeed {
+  updatedAt: string | null;
+  checkedCount: number;
+  reachableCount: number;
+  totalItems: number;
+  items: CloudFeedItem[];
+  hubStatuses: CloudFeedHubStatus[];
 }
 
 export interface PatrolConfig {

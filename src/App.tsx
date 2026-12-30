@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AppBootstrapData,
   CandidateProfile,
+  CloudLiveFeed,
   CustomReminder,
   MockExamRecord,
   PatrolConfig,
@@ -15,6 +16,7 @@ import {
   createOrUpdateNoticeOnServer,
   deleteNoticeOnServer,
   fetchBootstrapFromServer,
+  fetchCloudLiveFeed,
   getSeedBootstrap,
   importQuestionsOnServer,
   resetServerData,
@@ -36,6 +38,7 @@ import { CompareModal } from './components/CompareModal';
 
 export function App() {
   const [data, setData] = useState<AppBootstrapData>(() => getSeedBootstrap());
+  const [cloudFeed, setCloudFeed] = useState<CloudLiveFeed | null>(null);
   const [serverConnected, setServerConnected] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -48,10 +51,11 @@ export function App() {
 
   useEffect(() => {
     let mounted = true;
-    fetchBootstrapFromServer().then(({ data: loaded, connected }) => {
+    Promise.all([fetchBootstrapFromServer(), fetchCloudLiveFeed()]).then(([boot, feed]) => {
       if (!mounted) return;
-      setData(loaded);
-      setServerConnected(connected);
+      setData(boot.data);
+      setServerConnected(boot.connected);
+      if (feed) setCloudFeed(feed);
       setLoading(false);
     });
     return () => {
@@ -308,10 +312,12 @@ export function App() {
     }
   };
 
-  const activeNoticesCount = useMemo(
-    () => data.notices.filter((n) => getNoticePhase(n) === '报名中').length,
-    [data.notices],
-  );
+  const activeNoticesCount = useMemo(() => {
+    const realTimedOpen = data.notices.filter(
+      (n) => !n.isDemo && !n.isRolling && getNoticePhase(n) !== '已截止/参考',
+    ).length;
+    return realTimedOpen + (cloudFeed?.items.length || 0);
+  }, [data.notices, cloudFeed]);
 
   const wrongBookCount = useMemo(
     () =>
@@ -342,6 +348,7 @@ export function App() {
       previewMobile={previewMobile}
       onTogglePreviewMobile={() => setPreviewMobile((v) => !v)}
       serverConnected={serverConnected}
+      cloudUpdatedAt={cloudFeed?.updatedAt}
       profile={data.profile}
       onOpenProfile={() => setProfileOpen(true)}
       activeNoticesCount={activeNoticesCount}
@@ -355,6 +362,9 @@ export function App() {
           {activeTab === 'notices' && (
             <NoticesTab
               notices={data.notices}
+              sources={data.sources}
+              cloudFeed={cloudFeed}
+              patrolInbox={data.patrol.inbox}
               profile={data.profile}
               favoriteIds={data.progress.favoritesNoticeIds}
               tracks={data.progress.noticeTracks}

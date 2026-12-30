@@ -5,7 +5,11 @@ import express from 'express';
 import { SEED_NOTICES } from '../src/data/seedNotices.ts';
 import { SEED_QUESTIONS } from '../src/data/seedQuestions.ts';
 import { SEED_SOURCES } from '../src/data/seedSources.ts';
-import { detectAntiBotChallenge, extractAnnouncementLinks } from './parsers.mjs';
+import {
+  decodeHtmlBuffer,
+  detectAntiBotChallenge,
+  extractAnnouncementLinks,
+} from './parsers.mjs';
 import {
   createDefaultPatrolState,
   inspectSingleSource,
@@ -19,7 +23,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(__dirname, 'data');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 
 const DEFAULT_PROFILE = {
   education: '硕士研究生',
@@ -79,7 +83,7 @@ function migrateStoreIfNeeded(parsed) {
   if ((parsed.schemaVersion || 1) < SCHEMA_VERSION) {
     dirty = true;
     const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel']);
-    const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor']);
+    const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling']);
     const seedById = new Map(SEED_NOTICES.map((n) => [n.id, n]));
     const filteredLegacy = normalizedNotices
       .filter((n) => !legacyIds.has(n.id))
@@ -360,7 +364,10 @@ app.post('/api/sources/fetch', async (req, res) => {
       },
     });
 
-    const html = await response.text();
+    const html = decodeHtmlBuffer(
+      await response.arrayBuffer(),
+      response.headers.get('content-type') || '',
+    );
     if (detectAntiBotChallenge(response.status, html)) {
       return res.json({
         ok: false,

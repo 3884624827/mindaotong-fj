@@ -177,15 +177,22 @@ test('date countdown, calendar grid, and ICS export include examTrack labels', (
 
 test('server HTML link extractor and patrol deduplication engine work properly', () => {
   const html = `
-    <html><head><title>福建师范大学人事处</title></head>
+    <html><head><title>高校人才网福建专栏</title></head>
     <body>
-      <a href="/info/1023/4567.htm">2027年专职辅导员公开招聘方案</a>
-      <a href="https://rsc.fjnu.edu.cn/about">机构简介</a>
+      <li><a href="/zhaopin/guangdong/fudaoyuan/">广东高校辅导员招聘</a></li>
+      <li><a href="/job/991.html">广州某学院2027年专职辅导员招聘公告</a><span>2026-12-28</span></li>
+      <li><a href="/job/992.html">福州外语外贸学院2027年专职辅导员招聘公告</a><span>2026-12-21</span></li>
+      <li><a href="https://rsc.fjnu.edu.cn/about">机构简介</a></li>
     </body></html>
   `;
-  const extracted = extractAnnouncementLinks(html, 'https://rsc.fjnu.edu.cn/');
+  const extracted = extractAnnouncementLinks(html, 'https://www.gaoxiaojob.com/', undefined, {
+    mustMatchFujian: true,
+  });
   assert.equal(extracted.links.length, 1);
+  assert.equal(extracted.links[0].title, '福州外语外贸学院2027年专职辅导员招聘公告');
+  assert.equal(extracted.links[0].publishedDate, '2026-12-21');
   assert.equal(detectAntiBotChallenge(403, 'Forbidden'), true);
+  assert.ok(SEED_SOURCES.filter((s) => s.isCoreHub).length >= 7);
 
   const baseStore = {
     notices: [{ id: 'n1', sourceUrl: 'https://existing.fj.gov.cn/old.htm' }],

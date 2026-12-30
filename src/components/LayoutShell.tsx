@@ -18,6 +18,7 @@ interface LayoutShellProps {
   previewMobile: boolean;
   onTogglePreviewMobile: () => void;
   serverConnected: boolean;
+  cloudUpdatedAt?: string | null;
   profile: CandidateProfile;
   onOpenProfile: () => void;
   activeNoticesCount: number;
@@ -32,6 +33,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   previewMobile,
   onTogglePreviewMobile,
   serverConnected,
+  cloudUpdatedAt,
   profile,
   onOpenProfile,
   activeNoticesCount,
@@ -73,12 +75,16 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                   <h1 className="font-bold text-[16px] tracking-tight truncate">闽导通</h1>
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0 ${
-                      serverConnected
+                      serverConnected || cloudUpdatedAt
                         ? 'bg-emerald-400/20 text-emerald-100 border border-emerald-300/30'
-                        : 'bg-amber-400/20 text-amber-100 border border-amber-300/30'
+                        : 'bg-white/15 text-blue-100 border border-white/25'
                     }`}
                   >
-                    {serverConnected ? '本地服务已同步' : '浏览器离线模式'}
+                    {serverConnected
+                      ? '本地服务已同步'
+                      : cloudUpdatedAt
+                        ? '云端每日巡检版'
+                        : '纯网页本地版'}
                   </span>
                 </div>
                 <p className="text-[11px] text-blue-100/90 truncate">

@@ -1,6 +1,7 @@
 import {
   AppBootstrapData,
   CandidateProfile,
+  CloudLiveFeed,
   PatrolConfig,
   PatrolState,
   Question,
@@ -12,7 +13,7 @@ import { SEED_QUESTIONS } from '../data/seedQuestions';
 import { SEED_SOURCES } from '../data/seedSources';
 
 const LOCAL_STORAGE_KEY = 'mindaotong_state_v4';
-const CLIENT_SCHEMA_VERSION = 5;
+const CLIENT_SCHEMA_VERSION = 6;
 
 export const DEFAULT_PROFILE: CandidateProfile = {
   education: '硕士研究生',
@@ -51,12 +52,14 @@ export const DEFAULT_PATROL: PatrolState = {
     enabled: true,
     intervalMinutes: 360,
     sourceIds: [
+      'src-gaoxiaojob',
+      'src-gaoxiaojob-fj',
       'src-fjgwy',
       'src-fjsrs-sy',
       'src-fj99-sy',
       'src-fjksbm',
       'src-hxrc',
-      'src-gaoxiaojob',
+      'src-fzrsrc',
       'src-fzrsj',
       'src-xmrsj',
       'src-qzrsj',
@@ -103,7 +106,7 @@ export function loadLocalFallback(): AppBootstrapData {
 
     if ((parsed.schemaVersion || 1) < CLIENT_SCHEMA_VERSION && parsed.notices?.length) {
       const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel']);
-      const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor']);
+      const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling']);
       const seedById = new Map(seed.notices.map((n) => [n.id, n]));
       const nextNotices = parsed.notices
         .filter((n) => !legacyIds.has(n.id))
@@ -151,6 +154,19 @@ export function saveLocalFallback(data: AppBootstrapData): void {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
   } catch {
     // ignore quota errors
+  }
+}
+
+export async function fetchCloudLiveFeed(): Promise<CloudLiveFeed | null> {
+  try {
+    const cacheWindow = Math.floor(Date.now() / 300_000);
+    const res = await fetch(`./live-feed.json?v=${cacheWindow}`, { method: 'GET' });
+    if (!res.ok) return null;
+    const parsed = (await res.json()) as CloudLiveFeed;
+    if (!parsed || !Array.isArray(parsed.items)) return null;
+    return parsed;
+  } catch {
+    return null;
   }
 }
 
