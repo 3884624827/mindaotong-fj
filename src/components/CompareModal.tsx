@@ -44,7 +44,9 @@ export const CompareModal: React.FC<CompareModalProps> = ({
       label: '招考人数',
       render: (n) => (
         <div>
-          <div className="font-semibold text-slate-900">共 {n.headcount} 人</div>
+          <div className="font-semibold text-slate-900">
+            {n.headcount > 0 ? `共 ${n.headcount} 人` : '若干名'}
+          </div>
           <div className="text-[11px] text-slate-500">
             {[
               n.maleCount ? `男${n.maleCount}` : '',

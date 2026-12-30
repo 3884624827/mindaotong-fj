@@ -12,6 +12,7 @@ import { SEED_QUESTIONS } from '../data/seedQuestions';
 import { SEED_SOURCES } from '../data/seedSources';
 
 const LOCAL_STORAGE_KEY = 'mindaotong_state_v4';
+const CLIENT_SCHEMA_VERSION = 5;
 
 export const DEFAULT_PROFILE: CandidateProfile = {
   education: '硕士研究生',
@@ -67,6 +68,7 @@ export const DEFAULT_PATROL: PatrolState = {
       'src-cuc-fjnu',
       'src-cyxy-jmu',
       'src-fzgsxy',
+      'src-fzfu',
     ],
     keywords: ['辅导员', '公务员', '考试录用', '事业单位', '公开招聘', '公告', '简章'],
     lastRunAt: null,
@@ -79,6 +81,7 @@ export const DEFAULT_PATROL: PatrolState = {
 
 export function getSeedBootstrap(): AppBootstrapData {
   return {
+    schemaVersion: CLIENT_SCHEMA_VERSION,
     notices: SEED_NOTICES,
     questions: SEED_QUESTIONS,
     sources: SEED_SOURCES,
@@ -94,14 +97,50 @@ export function loadLocalFallback(): AppBootstrapData {
     if (!raw) return getSeedBootstrap();
     const parsed = JSON.parse(raw) as Partial<AppBootstrapData>;
     const seed = getSeedBootstrap();
-    return {
-      notices: parsed.notices && parsed.notices.length > 0 ? parsed.notices : seed.notices,
+
+    let notices = parsed.notices && parsed.notices.length > 0 ? parsed.notices : seed.notices;
+    let patrol = parsed.patrol ? { ...seed.patrol, ...parsed.patrol } : seed.patrol;
+
+    if ((parsed.schemaVersion || 1) < CLIENT_SCHEMA_VERSION && parsed.notices?.length) {
+      const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel']);
+      const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor']);
+      const seedById = new Map(seed.notices.map((n) => [n.id, n]));
+      const nextNotices = parsed.notices
+        .filter((n) => !legacyIds.has(n.id))
+        .map((n) => (refreshSeedIds.has(n.id) && seedById.has(n.id) ? seedById.get(n.id)! : n));
+      const existingIds = new Set(nextNotices.map((n) => n.id));
+      for (const sNotice of seed.notices) {
+        if (!existingIds.has(sNotice.id)) nextNotices.push(sNotice);
+      }
+      notices = nextNotices;
+
+      if (patrol.config) {
+        patrol = {
+          ...patrol,
+          config: {
+            ...patrol.config,
+            sourceIds: Array.from(
+              new Set([...(patrol.config.sourceIds || []), ...seed.patrol.config.sourceIds]),
+            ),
+          },
+        };
+      }
+    }
+
+    const result: AppBootstrapData = {
+      schemaVersion: CLIENT_SCHEMA_VERSION,
+      notices,
       questions: parsed.questions && parsed.questions.length > 0 ? parsed.questions : seed.questions,
       sources: seed.sources,
       progress: parsed.progress ? { ...seed.progress, ...parsed.progress } : seed.progress,
       profile: parsed.profile ? { ...seed.profile, ...parsed.profile } : seed.profile,
-      patrol: parsed.patrol ? { ...seed.patrol, ...parsed.patrol } : seed.patrol,
+      patrol,
     };
+
+    if ((parsed.schemaVersion || 1) < CLIENT_SCHEMA_VERSION) {
+      saveLocalFallback(result);
+    }
+    return result;
   } catch {
     return getSeedBootstrap();
   }

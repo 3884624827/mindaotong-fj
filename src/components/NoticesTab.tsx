@@ -492,7 +492,9 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
                   <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50/90 rounded-xl p-2 border border-slate-100">
                     <div>
                       <span className="text-slate-400 block">招考名额</span>
-                      <span className="font-semibold text-slate-800">{notice.headcount} 名</span>
+                      <span className="font-semibold text-slate-800">
+                        {notice.headcount > 0 ? `${notice.headcount} 名` : '若干名'}
+                      </span>
                     </div>
                     <div>
                       <span className="text-slate-400 block">学历/年龄</span>

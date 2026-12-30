@@ -18,6 +18,7 @@ export const DEFAULT_PATROL_SOURCE_IDS = [
   'src-cuc-fjnu',
   'src-cyxy-jmu',
   'src-fzgsxy',
+  'src-fzfu',
 ];
 
 export const DEFAULT_PATROL_KEYWORDS = [

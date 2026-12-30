@@ -219,6 +219,7 @@ export interface PatrolState {
 }
 
 export interface AppBootstrapData {
+  schemaVersion?: number;
   notices: RecruitmentNotice[];
   questions: Question[];
   sources: OfficialSource[];

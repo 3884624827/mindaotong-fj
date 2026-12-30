@@ -139,7 +139,7 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
               <div className="text-[11px] text-slate-500">招录人数</div>
               <div className="font-bold text-slate-900 mt-0.5">
-                {notice.headcount} 名
+                {notice.headcount > 0 ? `${notice.headcount} 名` : '若干名'}
                 {(notice.maleCount || notice.femaleCount) && (
                   <span className="text-xs font-normal text-slate-500 ml-1">
                     ({notice.maleCount ? `男${notice.maleCount} ` : ''}

@@ -67,6 +67,9 @@ test('seed data covers all Fujian universities, 9 cities, 福建省考, and 福�
   for (const q of SEED_QUESTIONS) {
     assert.ok(q.id && q.examTrack && q.stem && q.answer && q.analysis, `question ${q.id} complete`);
   }
+
+  const fzfu = SEED_NOTICES.find((n) => n.id === 'fzfu-2027-jan');
+  assert.ok(fzfu && fzfu.applyEnd === '2027-01-05' && !fzfu.isRolling && fzfu.dormDutyRequired);
 });
 
 test('candidate matcher handles 辅导员, 省考, and 事业编 thresholds accurately', () => {
