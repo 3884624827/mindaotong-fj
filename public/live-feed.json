@@ -1,9 +1,243 @@
 {
   "filterVersion": 4,
-  "updatedAt": null,
-  "checkedCount": 0,
-  "reachableCount": 0,
+  "updatedAt": "2026-12-30T08:32:00.488Z",
+  "checkedCount": 27,
+  "reachableCount": 15,
   "totalItems": 0,
   "items": [],
-  "hubStatuses": []
+  "hubStatuses": [
+    {
+      "sourceId": "src-fjsrs-sy",
+      "sourceName": "福建省人社厅 · 事业单位公开招聘方案专栏",
+      "examTrack": "高校辅导员",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpfa/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fjksbm",
+      "sourceName": "福建考试报名网（高校/事业单位统招报名系统）",
+      "examTrack": "高校辅导员",
+      "url": "http://www.fjksbm.com/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "url": "https://www.gaoxiaojob.com/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fj99-sy",
+      "sourceName": "福建就业网（高校毕业生与事业单位招考平台）",
+      "examTrack": "高校辅导员",
+      "url": "https://www.fj99.org.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-hxrc",
+      "sourceName": "中国海峡人才网（企事业单位公开招聘平台）",
+      "examTrack": "高校辅导员",
+      "url": "https://ksbm.hxrc.com/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://jobs.xmu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fzu",
+      "sourceName": "福州大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fzu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-hqu",
+      "sourceName": "华侨大学人才招聘网",
+      "examTrack": "高校辅导员",
+      "url": "https://jobs.hqu.edu.cn/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-tjufz",
+      "sourceName": "天津大学福州国际联合学院",
+      "examTrack": "高校辅导员",
+      "url": "https://fz.tju.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fjnu",
+      "sourceName": "福建师范大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjnu.edu.cn/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fafu",
+      "sourceName": "福建农林大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fafu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-jmu",
+      "sourceName": "集美大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.jmu.edu.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-mnnu",
+      "sourceName": "闽南师范大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.mnnu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fjut",
+      "sourceName": "福建理工大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjut.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-qztc",
+      "sourceName": "泉州师范学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.qztc.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ENOTFOUND)"
+    },
+    {
+      "sourceId": "src-xmut",
+      "sourceName": "厦门理工学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.xmut.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjjxu.edu.cn/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fjbu",
+      "sourceName": "福建商学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjbu.edu.cn/",
+      "status": "ok",
+      "foundCount": 0
+    },
+    {
+      "sourceId": "src-fdzcxy",
+      "sourceName": "福州大学至诚学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.fdzcxy.edu.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-cuc-fjnu",
+      "sourceName": "福建师范大学协和学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://cuc.fjnu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-cyxy-jmu",
+      "sourceName": "集美大学诚毅学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://cyxy.jmu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ENOTFOUND)"
+    },
+    {
+      "sourceId": "src-ygu",
+      "sourceName": "阳光学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.ygu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fzfu",
+      "sourceName": "福州外语外贸学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.fzfu.com/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-xit",
+      "sourceName": "厦门工学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.xit.edu.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-fzgsxy",
+      "sourceName": "福州工商学院官网 / 人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fzgsxy.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-yeu",
+      "sourceName": "仰恩大学官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.yeu.edu.cn/",
+      "status": "ok",
+      "foundCount": 0
+    }
+  ]
 }

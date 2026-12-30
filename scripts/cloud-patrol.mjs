@@ -1,7 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SEED_SOURCES } from '../src/data/seedSources.ts';
-import { decodeHtmlBuffer, detectAntiBotChallenge } from '../server/parsers.mjs';
+import {
+  decodeHtmlBuffer,
+  detectAntiBotChallenge,
+  extractAnnouncementLinks,
+  FUJIAN_GEO_OR_SCHOOL_REGEX,
+} from '../server/parsers.mjs';
 import {
   DEFAULT_PATROL_KEYWORDS,
   inspectSingleSource,
@@ -9,10 +14,9 @@ import {
   runWithConcurrency,
 } from '../server/patrol.mjs';
 
-const FEED_FILTER_VERSION = 4;
+const FEED_FILTER_VERSION = 5;
 const CITY_NAMES = ['福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'];
 
-// Counselor-focused patrol targets: core university recruitment hubs + Fujian university HR sites
 const COUNSELOR_PATROL_IDS = [
   'src-gaoxiaojob',
   'src-fjsrs-sy',
@@ -46,7 +50,10 @@ const COUNSELOR_PATROL_IDS = [
 const DIRECT_COUNSELOR_TITLE_REGEX = /辅导员|学生工作|学工部|学工处|书院导师/;
 const COLLEGE_ORG_REGEX = /大学|学院|高职|高等专科|省属事业单位公开招聘/;
 const NON_COUNSELOR_ONLY_TITLE_REGEX =
-  /副院长|院长|系主任|学系主任|学科带头人|学术带头人|博士后|科研助理|实验员|实验技术|图书|档案|财务|会计|审计|校医|医护|后勤|基建|保卫|宿管|银龄|附属.*医院|第一医院|第二医院|附属中学|附中|附小|幼儿园|继续教育学院|国际教育学院.*教师|(?:英语|法学|会计|数学|物理|体育|音乐|美术|计算机|公共卫生).*教师|专任教师招聘|高层次人才拟聘|拟聘.*公示|资格复审|中学|小学|国资委|卫健|气象局|城建|集团|公司/i;
+  /副院长|院长|系主任|学系主任|学科带头人|学术带头人|博士后|科研助理|实验员|实验技术|图书|档案|财务|会计|审计|校医|医护|后勤|基建|保卫|宿管|银龄|附属.*医院|第一医院|第二医院|附属中学|附中|附小|幼儿园|继续教育学院|国际教育学院.*教师|自然科学类|(?:英语|法学|会计|数学|物理|体育|音乐|美术|计算机|公共卫生|华文学院).*教师|工程技术系列|委托型项目制|专任教师招聘|具有博士学位教师|博士高层次人才|高层次人才拟聘|拟聘.*公示|资格复审|中学|小学|国资委|卫健|气象局|城建|集团|公司|人才招聘网['"]?$/i;
+
+const OUT_OF_FUJIAN_PROVINCE_REGEX =
+  /广东|广州|深圳|佛山|东莞|珠海|惠州|湛江|肇庆|浙江|杭州|宁波|温州|嘉兴|绍兴|江苏|南京|苏州|无锡|常州|上海|北京|天津(?!大学福州)|重庆|四川|成都|绵阳|湖北|武汉|湖南|长沙|河南|郑州|山东|济南|青岛|烟台|陕西|西安|安徽|合肥|江西|南昌|赣州|广西|南宁|桂林|海南|海口|三亚|云南|昆明|贵州|贵阳|辽宁|大连|沈阳|吉林|长春|黑龙江|哈尔滨|河北|石家庄|山西|太原|内蒙古|新疆|甘肃|兰州|宁夏|青海/;
 
 function parseArgs(argv) {
   let outPath = 'public/live-feed.json';
@@ -61,13 +68,18 @@ function parseArgs(argv) {
   return { outPath, prevPath };
 }
 
+function extractSchoolPrefix(title) {
+  const m = title.match(/([\u4e00-\u9fa5]{2,14}(?:大学|学院))/);
+  return m ? m[1] : '';
+}
+
 function inferCity(title, fallbackCity) {
   for (const c of CITY_NAMES) {
     if (title.includes(c)) return c;
   }
-  if (/长乐|闽侯|福清|鼓楼|仓山|马尾|阳光学院|福耀|江夏|商学院|至诚|协和/.test(title)) return '福州';
+  if (/长乐|闽侯|福清|鼓楼|仓山|马尾|阳光学院|福耀|江夏|商学院|至诚|协和|墨尔本/.test(title)) return '福州';
   if (/集美|思明|翔安|嘉庚|华厦/.test(title)) return '厦门';
-  if (/晋江|石狮|南安|仰恩|华侨大学/.test(title)) return '泉州';
+  if (/晋江|石狮|南安|仰恩|华侨大学|华光/.test(title)) return '泉州';
   if (/武夷/.test(title)) return '南平';
   return fallbackCity === '省属统招' ? '省直/全省' : fallbackCity;
 }
@@ -84,12 +96,15 @@ function extractDeadlineFromBody(bodyText) {
   return normalizeDateToken(m[1], m[2], m[3]);
 }
 
-async function verifyDetailPageForCounselor(url) {
-  if (!isSafeExternalHttpUrl(url)) return { hasCounselor: false };
+async function inspectCandidatePage(cand) {
+  const { lk } = cand;
+  if (!isSafeExternalHttpUrl(lk.url)) {
+    return { hasCounselorInBody: false, childCounselorLinks: [] };
+  }
   try {
-    const res = await fetch(url, {
+    const res = await fetch(lk.url, {
       method: 'GET',
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(9500),
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
@@ -97,15 +112,44 @@ async function verifyDetailPageForCounselor(url) {
         'Accept-Language': 'zh-CN,zh;q=0.9',
       },
     });
-    if (!res.ok) return { hasCounselor: false };
+    if (!res.ok) {
+      return { hasCounselorInBody: false, childCounselorLinks: [] };
+    }
     const html = decodeHtmlBuffer(
       await res.arrayBuffer(),
       res.headers.get('content-type') || '',
     );
-    if (detectAntiBotChallenge(res.status, html)) return { hasCounselor: false };
+    if (detectAntiBotChallenge(res.status, html)) {
+      return { hasCounselorInBody: false, childCounselorLinks: [] };
+    }
 
-    // Strip scripts, styles, nav/aside/footer, AND all <a>...</a> recommendation links
-    // so sidebar related-job links never trigger false counselor matches.
+    // 1. Check if this is a school microsite / portal page listing dedicated child counselor announcements
+    const parentSchool = extractSchoolPrefix(lk.title);
+    const subExtracted = extractAnnouncementLinks(
+      html,
+      lk.url,
+      ['辅导员', '学生工作', '学工', '书院导师'],
+      { maxLinks: 12 },
+    );
+    const childCounselorLinks = subExtracted.links
+      .filter((sub) => {
+        if (!DIRECT_COUNSELOR_TITLE_REGEX.test(sub.title)) return false;
+        if (OUT_OF_FUJIAN_PROVINCE_REGEX.test(sub.title)) return false;
+        if (FUJIAN_GEO_OR_SCHOOL_REGEX.test(sub.title)) return true;
+        if (parentSchool && sub.title.includes(parentSchool)) return true;
+        // On a Fujian university's own HR site (not gaoxiaojob shared sidebar), allow relative titles
+        const isAggregatorHost = /gaoxiaojob\.com/i.test(lk.url);
+        return !isAggregatorHost;
+      })
+      .map((sub) => ({
+        ...sub,
+        title:
+          parentSchool && !sub.title.includes(parentSchool)
+            ? `${parentSchool} · ${sub.title}`
+            : sub.title,
+      }));
+
+    // 2. Check non-link article body text (excluding <a> sidebar recommendations)
     const bodyOnly = html
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
@@ -114,11 +158,11 @@ async function verifyDetailPageForCounselor(url) {
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ');
 
-    const hasCounselor = /辅导员/.test(bodyOnly);
-    const deadlineDate = hasCounselor ? extractDeadlineFromBody(bodyOnly) : undefined;
-    return { hasCounselor, deadlineDate };
+    const hasCounselorInBody = /辅导员/.test(bodyOnly);
+    const deadlineDate = hasCounselorInBody ? extractDeadlineFromBody(bodyOnly) : undefined;
+    return { hasCounselorInBody, deadlineDate, childCounselorLinks };
   } catch {
-    return { hasCounselor: false };
+    return { hasCounselorInBody: false, childCounselorLinks: [] };
   }
 }
 
@@ -135,7 +179,7 @@ function loadPreviousItems(prevPath, outPath) {
         return parsed.items;
       }
     } catch {
-      // ignore invalid previous feed
+      // ignore
     }
   }
   return [];
@@ -158,7 +202,7 @@ async function main() {
   );
 
   const candidates = [];
-  const seenUrls = new Set();
+  const seenCandidateUrls = new Set();
   const hubStatuses = [];
   let reachableCount = 0;
 
@@ -176,8 +220,8 @@ async function main() {
         if (NON_COUNSELOR_ONLY_TITLE_REGEX.test(lk.title)) continue;
       }
       acceptedFromHub.push({ lk, directCounselor });
-      if (!seenUrls.has(lk.url)) {
-        seenUrls.add(lk.url);
+      if (!seenCandidateUrls.has(lk.url)) {
+        seenCandidateUrls.add(lk.url);
         candidates.push({ res, lk, directCounselor });
       }
     }
@@ -188,55 +232,83 @@ async function main() {
       examTrack: '高校辅导员',
       url: srcMeta?.url || '',
       status: res.status,
-      foundCount: acceptedFromHub.length,
+      foundCount: 0,
       message: res.message,
     });
-
-    console.log(
-      `  - [${res.status.toUpperCase()}] ${res.sourceName}: ${acceptedFromHub.length} candidate counselor links`,
-    );
   }
 
-  // Deep-verify candidate links (both to confirm generic university notices actually recruit 辅导员,
-  // and to extract deadline dates when available)
   const toVerify = candidates.slice(0, 28);
-  console.log(`[CloudPatrol-CounselorOnly] Deep-checking ${toVerify.length} candidate announcement pages...`);
+  console.log(`[CloudPatrol-CounselorOnly] Deep-checking ${toVerify.length} candidate university pages...`);
 
-  const verifiedItems = [];
+  const discovered = [];
   await runWithConcurrency(toVerify, 4, async (cand) => {
     const { res, lk, directCounselor } = cand;
-    const prev = prevByUrl.get(lk.url);
-    if (prev && !directCounselor) {
-      verifiedItems.push(prev);
-      return;
+    const check = await inspectCandidatePage(cand);
+
+    // Add any dedicated child counselor links found inside a school's microsite / HR page
+    for (const child of check.childCounselorLinks) {
+      let childDeadline;
+      const detailCheck = await inspectCandidatePage({ lk: child });
+      if (detailCheck.deadlineDate) childDeadline = detailCheck.deadlineDate;
+      console.log(
+        `    [KEEP child-counselor] ${child.title}${childDeadline ? ` (deadline: ${childDeadline})` : ''}`,
+      );
+      discovered.push({
+        sourceId: res.sourceId,
+        sourceName: res.sourceName,
+        city: inferCity(child.title, res.city),
+        title: child.title,
+        url: child.url,
+        publishedDate: child.publishedDate || lk.publishedDate,
+        deadlineDate: childDeadline,
+        roleTag: '辅导员专项公告',
+        matchedKeywords: child.matchedKeywords || ['辅导员'],
+      });
     }
 
-    const check = await verifyDetailPageForCounselor(lk.url);
-    if (!directCounselor && !check.hasCounselor) {
+    // Add the candidate itself if its title directly names 辅导员 OR its article body verified 辅导员
+    if (directCounselor || (check.hasCounselorInBody && check.childCounselorLinks.length === 0)) {
+      console.log(
+        `    [KEEP counselor] ${lk.title}${check.deadlineDate ? ` (deadline: ${check.deadlineDate})` : ''}`,
+      );
+      discovered.push({
+        sourceId: res.sourceId,
+        sourceName: res.sourceName,
+        city: inferCity(lk.title, res.city),
+        title: lk.title,
+        url: lk.url,
+        publishedDate: lk.publishedDate,
+        deadlineDate: check.deadlineDate,
+        roleTag: directCounselor ? '辅导员专项公告' : '核实含辅导员岗',
+        matchedKeywords: lk.matchedKeywords || [],
+      });
+    } else if (check.childCounselorLinks.length === 0) {
       console.log(`    [SKIP non-counselor] ${lk.title}`);
-      return;
     }
-
-    console.log(
-      `    [KEEP counselor] ${lk.title}${check.deadlineDate ? ` (deadline: ${check.deadlineDate})` : ''}`,
-    );
-    verifiedItems.push({
-      id: prev?.id || `cf-${Buffer.from(lk.url).toString('base64url').slice(0, 18)}`,
-      sourceId: res.sourceId,
-      sourceName: res.sourceName,
-      examTrack: '高校辅导员',
-      city: inferCity(lk.title, res.city),
-      title: lk.title,
-      url: lk.url,
-      publishedDate: lk.publishedDate || prev?.publishedDate,
-      deadlineDate: check.deadlineDate || prev?.deadlineDate,
-      roleTag: directCounselor ? '辅导员专项公告' : '核实含辅导员岗',
-      discoveredAt: prev?.discoveredAt || nowIso,
-      matchedKeywords: lk.matchedKeywords || [],
-    });
   });
 
-  const finalUrlSet = new Set(verifiedItems.map((x) => x.url));
+  const verifiedItems = [];
+  const finalUrlSet = new Set();
+  for (const d of discovered) {
+    if (finalUrlSet.has(d.url)) continue;
+    finalUrlSet.add(d.url);
+    const prev = prevByUrl.get(d.url);
+    verifiedItems.push({
+      id: prev?.id || `cf-${Buffer.from(d.url).toString('base64url').slice(0, 18)}`,
+      sourceId: d.sourceId,
+      sourceName: d.sourceName,
+      examTrack: '高校辅导员',
+      city: d.city,
+      title: d.title,
+      url: d.url,
+      publishedDate: d.publishedDate || prev?.publishedDate,
+      deadlineDate: d.deadlineDate || prev?.deadlineDate,
+      roleTag: d.roleTag,
+      discoveredAt: prev?.discoveredAt || nowIso,
+      matchedKeywords: d.matchedKeywords,
+    });
+  }
+
   for (const oldItem of prevItems) {
     if (!finalUrlSet.has(oldItem.url) && verifiedItems.length < 50) {
       finalUrlSet.add(oldItem.url);
@@ -244,7 +316,6 @@ async function main() {
     }
   }
 
-  // Update hubStatuses foundCount to reflect strictly verified counselor items per source
   const verifiedCountBySource = new Map();
   for (const item of verifiedItems) {
     verifiedCountBySource.set(item.sourceId, (verifiedCountBySource.get(item.sourceId) || 0) + 1);
