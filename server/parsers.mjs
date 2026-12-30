@@ -17,7 +17,13 @@ export const FUJIAN_GEO_OR_SCHOOL_REGEX =
   /福建|福州|厦门|泉州|漳州|莆田|三明|南平|龙岩|宁德|平潭|长乐|晋江|石狮|福清|南安|仙游|武夷|集美|仰恩|华侨大学|闽江|闽南|闽西|闽北|闽东|福耀|阳光学院|嘉庚|至诚|协和|金山学院|诚毅|鼓楼|思明|湖里|海沧|翔安|同安|丰泽|鲤城|芗城|龙文|荔城|城厢|涵江|梅列|三元|延平|建阳|新罗|蕉城/;
 
 const GENERIC_MENU_TITLE_REGEX =
-  /^(查看更多|更多.*|返回首页|网站首页|设为首页|联系我们|关于我们|版权所有|登录|注册|个人中心|忘记密码|岗位查询|成绩查询|准考证打印|下载中心|政策法规|办事指南|常见问题|.*招聘汇总|.*招聘专栏|.*招聘专区|.*招聘频道|.*招聘网|.*人才网|.*高校辅导员招聘|.*辅导员招聘信息|.*教师招聘信息)$/i;
+  /^(查看更多|更多.*|返回首页|网站首页|设为首页|联系我们|关于我们|版权所有|登录|注册|个人中心|忘记密码|岗位查询|成绩查询|准考证打印|下载中心|政策法规|办事指南|常见问题|事业单位公开招聘|.*考试报名平台|.*招聘报名平台|福建省公务员考试录用网|福建考试报名网.*|中国海峡人才市场.*|.*招聘汇总|.*招聘专栏|.*招聘专区|.*招聘频道|.*招聘网|.*人才网|.*高校辅导员招聘|.*辅导员招聘信息|.*教师招聘信息)$/i;
+
+const NON_RECRUITMENT_NOISE_REGEX =
+  /采购|招标|中标|成交|磋商|询价|比选|废标|流标|拍卖|赛事|大赛|比赛|竞赛|运动会|班会|签订.*聘用合同/i;
+
+const RECRUITMENT_INTENT_REGEX =
+  /招聘|招考|招录|选聘|选拔|遴选|引进|诚聘|考试录用|公开考核|考录|拟聘|报名/;
 
 const CATEGORY_INDEX_URL_REGEX =
   /\/(?:zhaopin|list|category|tag|topic|city|province)\/[a-z0-9_-]+\/?(?:[a-z0-9_-]+\/?)?$/i;
@@ -68,6 +74,7 @@ function extractNearbyDate(snippet) {
 
 function cleanAnnouncementTitle(rawTitle) {
   return rawTitle
+    .replace(/^(?:\[?\s*202[5-9][-./年]\d{1,2}[-./月]\d{1,2}日?\s*\]?|\(?\d{2}-\d{2}\)?)\s*/, '')
     .replace(/\s*(?:\[?\s*202[5-9][-./年]\d{1,2}[-./月]\d{1,2}日?\s*\]?|\(?\d{2}-\d{2}\)?)\s*$/, '')
     .replace(/^(?:置顶|最新|推荐|【置顶】|\[置顶\])\s*/, '')
     .trim();
@@ -115,6 +122,8 @@ export function extractAnnouncementLinks(html, baseUrl, keywords = DEFAULT_KEYWO
     const cleanText = cleanAnnouncementTitle(candidateText);
     if (cleanText.length < 8 || cleanText.length > 140) continue;
     if (GENERIC_MENU_TITLE_REGEX.test(cleanText)) continue;
+    if (NON_RECRUITMENT_NOISE_REGEX.test(cleanText)) continue;
+    if (!RECRUITMENT_INTENT_REGEX.test(cleanText)) continue;
 
     if (mustMatchFujian && !FUJIAN_GEO_OR_SCHOOL_REGEX.test(cleanText)) {
       continue;

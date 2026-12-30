@@ -47,12 +47,18 @@ function inferCity(title, fallbackCity) {
   return fallbackCity === '省属统招' ? '省直/全省' : fallbackCity;
 }
 
+const FEED_FILTER_VERSION = 2;
+
 function loadPreviousItems(prevPath, outPath) {
   for (const candidate of [prevPath, outPath]) {
     if (!candidate || !fs.existsSync(candidate)) continue;
     try {
       const parsed = JSON.parse(fs.readFileSync(candidate, 'utf8'));
-      if (Array.isArray(parsed?.items) && parsed.items.length > 0) {
+      if (
+        parsed?.filterVersion === FEED_FILTER_VERSION &&
+        Array.isArray(parsed?.items) &&
+        parsed.items.length > 0
+      ) {
         return parsed.items;
       }
     } catch {
@@ -143,6 +149,7 @@ async function main() {
   });
 
   const payload = {
+    filterVersion: FEED_FILTER_VERSION,
     updatedAt: nowIso,
     checkedCount: targets.length,
     reachableCount,

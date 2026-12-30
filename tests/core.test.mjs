@@ -180,8 +180,9 @@ test('server HTML link extractor and patrol deduplication engine work properly',
     <html><head><title>高校人才网福建专栏</title></head>
     <body>
       <li><a href="/zhaopin/guangdong/fudaoyuan/">广东高校辅导员招聘</a></li>
+      <li><a href="/job/990.html">福州大学至诚学院学生宿舍火灾探测报警器采购项目结果公告</a></li>
       <li><a href="/job/991.html">广州某学院2027年专职辅导员招聘公告</a><span>2026-12-28</span></li>
-      <li><a href="/job/992.html">福州外语外贸学院2027年专职辅导员招聘公告</a><span>2026-12-21</span></li>
+      <li><a href="/job/992.html">2026-12-21 福州外语外贸学院2027年专职辅导员招聘公告</a><span>2026-12-21</span></li>
       <li><a href="https://rsc.fjnu.edu.cn/about">机构简介</a></li>
     </body></html>
   `;
