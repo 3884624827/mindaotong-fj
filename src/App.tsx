@@ -11,7 +11,7 @@ import {
   TrackStage,
   UserProgress,
 } from './types';
-import { getNoticePhase, getTodayStr } from './utils/dateUtils';
+import { getTodayStr } from './utils/dateUtils';
 import {
   createOrUpdateNoticeOnServer,
   deleteNoticeOnServer,
@@ -365,11 +365,8 @@ export function App() {
   }, [cloudFeed]);
 
   const activeNoticesCount = useMemo(() => {
-    const realTimedOpen = counselorNotices.filter(
-      (n) => !n.isDemo && !n.isRolling && getNoticePhase(n) !== '已截止/参考',
-    ).length;
-    return realTimedOpen + (counselorCloudFeed?.items.length || 0);
-  }, [counselorNotices, counselorCloudFeed]);
+    return counselorNotices.filter((n) => !n.isDemo).length;
+  }, [counselorNotices]);
 
   const wrongBookCount = useMemo(
     () =>

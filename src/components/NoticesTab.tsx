@@ -11,7 +11,6 @@ import {
   Heart,
   MapPin,
   Radar,
-  Repeat,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -48,7 +47,7 @@ interface NoticesTabProps {
   onGoToManage: () => void;
 }
 
-type CounselorViewTab = 'main' | 'rolling';
+type SectionScope = 'all' | 'active' | 'upcoming';
 
 const CITIES: Array<'全部' | FujianCity> = [
   '全部',
@@ -108,7 +107,7 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
   onOpenProfile,
   onGoToManage,
 }) => {
-  const [viewTab, setViewTab] = useState<CounselorViewTab>('main');
+  const [sectionScope, setSectionScope] = useState<SectionScope>('all');
   const [search, setSearch] = useState('');
   const [cityFilter, setCityFilter] = useState<'全部' | FujianCity>('全部');
   const [tierFilter, setTierFilter] = useState<'全部' | SchoolTier>('全部');
@@ -116,8 +115,8 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
   const [onlyMatched, setOnlyMatched] = useState(false);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [activeLimit, setActiveLimit] = useState(14);
   const [upcomingLimit, setUpcomingLimit] = useState(16);
-  const [rollingLimit, setRollingLimit] = useState(24);
   const [showAllCloudItems, setShowAllCloudItems] = useState(false);
   const [showHubDiagnostics, setShowHubDiagnostics] = useState(false);
 
@@ -187,6 +186,7 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
         notice.city,
         notice.tier,
         notice.expectedWindow || '',
+        notice.applyMethod || '',
         notice.majorRequirement,
         notice.summary,
         ...notice.writtenSubjects,
@@ -199,15 +199,27 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
     return true;
   };
 
-  // 1) Currently open timed counselor announcements (!isDemo && !isRolling)
-  const openTimedList = useMemo(() => {
+  // Unified Section 1: ALL currently open registration & resume-accepting colleges (!isDemo)
+  // Timed deadlines come first (sorted by closest deadline), followed by active resume-accepting colleges (sorted by priority/tier)
+  const activeRecruitingList = useMemo(() => {
     const q = search.trim().toLowerCase();
     return enriched
-      .filter((x) => !x.notice.isDemo && !x.notice.isRolling && matchesFilters(x, q))
-      .sort((a, b) => a.notice.applyEnd.localeCompare(b.notice.applyEnd));
+      .filter((x) => !x.notice.isDemo && matchesFilters(x, q))
+      .sort((a, b) => {
+        const aTimed = !a.notice.isRolling;
+        const bTimed = !b.notice.isRolling;
+        if (aTimed !== bTimed) return aTimed ? -1 : 1;
+        if (aTimed && bTimed) {
+          return a.notice.applyEnd.localeCompare(b.notice.applyEnd);
+        }
+        const aRank = a.notice.upcomingRank ?? (a.notice.tier === '民办高职' ? 40 : 15);
+        const bRank = b.notice.upcomingRank ?? (b.notice.tier === '民办高职' ? 40 : 15);
+        if (aRank !== bRank) return aRank - bRank;
+        return a.notice.school.localeCompare(b.notice.school, 'zh-CN');
+      });
   }, [enriched, search, cityFilter, tierFilter, empFilter, onlyMatched]);
 
-  // 2) Upcoming scheduled counselor schools (isDemo === true, sorted by upcomingRank / spring schedule)
+  // Section 2 (Directly below): Upcoming scheduled public universities (isDemo === true)
   const upcomingSchoolsList = useMemo(() => {
     const q = search.trim().toLowerCase();
     return enriched
@@ -219,13 +231,6 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
       );
   }, [enriched, search, cityFilter, tierFilter, empFilter, onlyMatched]);
 
-  // 3) Year-round rolling counselor channels (!isDemo && isRolling)
-  const rollingChannelsList = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return enriched.filter((x) => !x.notice.isDemo && x.notice.isRolling && matchesFilters(x, q));
-  }, [enriched, search, cityFilter, tierFilter, empFilter, onlyMatched]);
-
-  // 4) Favorites view across all counselor schools
   const favoritesList = useMemo(() => {
     const q = search.trim().toLowerCase();
     return enriched.filter((x) => favoriteIds.includes(x.notice.id) && matchesFilters(x, q));
@@ -240,11 +245,10 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
     ? filteredCloudItems
     : filteredCloudItems.slice(0, 8);
 
-  const renderNoticeCard = (
-    item: (typeof enriched)[number],
-    cardKind: 'open' | 'upcoming' | 'rolling',
-  ) => {
+  const renderNoticeCard = (item: (typeof enriched)[number]) => {
     const { notice, match, countdown } = item;
+    const isUpcoming = Boolean(notice.isDemo);
+    const isRolling = !isUpcoming && Boolean(notice.isRolling);
     const isFav = favoriteIds.includes(notice.id);
     const isCompared = compareIds.includes(notice.id);
     const track = tracks[notice.id];
@@ -276,13 +280,13 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
               </span>
             </div>
 
-            {cardKind === 'upcoming' ? (
+            {isUpcoming ? (
               <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-blue-600 text-white">
                 {notice.expectedWindow || '预计春招报名'}
               </span>
-            ) : cardKind === 'rolling' ? (
+            ) : isRolling ? (
               <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-emerald-600 text-white">
-                常年/分批接收
+                投简历中 · 招满即止
               </span>
             ) : (
               <span
@@ -318,10 +322,10 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
           <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50/90 rounded-xl p-2 border border-slate-100">
             <div>
               <span className="text-slate-400 block">
-                {cardKind === 'upcoming' ? '往年常规名额' : '招考名额'}
+                {isUpcoming ? '往年常规名额' : '招考名额'}
               </span>
               <span className="font-semibold text-slate-800">
-                {cardKind === 'upcoming'
+                {isUpcoming
                   ? `约 ${notice.headcount} 名`
                   : notice.headcount > 0
                     ? `${notice.headcount} 名`
@@ -337,25 +341,21 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
             </div>
             <div>
               <span className="text-slate-400 block">
-                {cardKind === 'upcoming'
-                  ? '预计报名时间'
-                  : cardKind === 'rolling'
-                    ? '投递方式'
-                    : '报名截止'}
+                {isUpcoming ? '预计报名时间' : isRolling ? '报名状态' : '报名截止'}
               </span>
               <span
                 className={`font-semibold ${
-                  cardKind === 'upcoming'
+                  isUpcoming
                     ? 'text-[#0F52BA]'
-                    : cardKind === 'rolling'
+                    : isRolling
                       ? 'text-emerald-700'
                       : 'text-[#D9483B]'
                 }`}
               >
-                {cardKind === 'upcoming'
+                {isUpcoming
                   ? (notice.expectedWindow || '春季3—5月').replace(/^预计\s*/, '')
-                  : cardKind === 'rolling'
-                    ? '邮箱/网申滚动'
+                  : isRolling
+                    ? '正在收简历(随到随审)'
                     : notice.applyEnd}
               </span>
             </div>
@@ -434,7 +434,7 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
             onClick={() => onOpenDetail(notice)}
             className="px-3 py-1 rounded-lg bg-slate-900 text-white font-medium hover:bg-[#0F52BA] transition shrink-0"
           >
-            报考条件与详情
+            投递方式与详情
           </button>
         </div>
       </div>
@@ -443,39 +443,43 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
 
   return (
     <div className="space-y-3.5">
-      {/* 1. Counselor-Only Top View Switcher */}
-      <div className="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
-        <button
-          type="button"
-          onClick={() => {
-            setOnlyFavorites(false);
-            setViewTab('main');
-          }}
-          className={`py-2 px-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
-            !onlyFavorites && viewTab === 'main'
-              ? 'bg-[#0F52BA] text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50'
-          }`}
-        >
-          <Flame className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">正在报名与即将报名高校</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            setOnlyFavorites(false);
-            setViewTab('rolling');
-          }}
-          className={`py-2 px-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
-            !onlyFavorites && viewTab === 'rolling'
-              ? 'bg-[#0F52BA] text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50'
-          }`}
-        >
-          <Repeat className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">常年滚动收简历院校 ({rollingChannelsList.length})</span>
-        </button>
+      {/* 1. Section Scope Filter Bar */}
+      <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
+        {(
+          [
+            {
+              id: 'all' as const,
+              label: `全部总览 (${activeRecruitingList.length + upcomingSchoolsList.length})`,
+            },
+            {
+              id: 'active' as const,
+              label: `正在报名/投简历 (${activeRecruitingList.length})`,
+            },
+            {
+              id: 'upcoming' as const,
+              label: `即将开启报名 (${upcomingSchoolsList.length})`,
+            },
+          ] as const
+        ).map((tab) => {
+          const active = !onlyFavorites && sectionScope === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setOnlyFavorites(false);
+                setSectionScope(tab.id);
+              }}
+              className={`py-2 px-1.5 rounded-xl text-xs font-semibold transition text-center truncate ${
+                active
+                  ? 'bg-[#0F52BA] text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* 2. Search & Quick Filter Bar */}
@@ -487,7 +491,7 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="搜索福建高校名称、地市或报考条件（仅限辅导员）…"
+              placeholder="搜索福建高校名称、地市、投递邮箱或报考条件…"
               className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-[#0F52BA]"
             />
           </div>
@@ -620,293 +624,267 @@ export const NoticesTab: React.FC<NoticesTabProps> = ({
             </div>
           ) : (
             <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
-              {favoritesList.map((item) =>
-                renderNoticeCard(
-                  item,
-                  item.notice.isDemo ? 'upcoming' : item.notice.isRolling ? 'rolling' : 'open',
-                ),
-              )}
-            </div>
-          )}
-        </div>
-      ) : viewTab === 'rolling' ? (
-        /* ROLLING CHANNELS TAB */
-        <div className="space-y-2.5">
-          <div className="rounded-xl bg-emerald-50/80 border border-emerald-200 px-3 py-2 text-xs text-emerald-900">
-            以下为福建各民办本科、独立学院、高职及合作办学高校的<strong>真实常年/分批辅导员招聘通道</strong>（含官方投递邮箱或网申入口），按批次面试、招满即止。
-          </div>
-          {search.trim() && (openTimedList.length > 0 || upcomingSchoolsList.length > 0) && (
-            <button
-              type="button"
-              onClick={() => setViewTab('main')}
-              className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#0F52BA] text-xs font-semibold"
-            >
-              在「正在报名与即将报名高校」中找到 {openTimedList.length + upcomingSchoolsList.length}{' '}
-              所匹配高校 → 点击切换
-            </button>
-          )}
-          <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
-            {rollingChannelsList
-              .slice(0, rollingLimit)
-              .map((item) => renderNoticeCard(item, 'rolling'))}
-          </div>
-          {rollingChannelsList.length > rollingLimit && (
-            <div className="flex justify-center pt-1">
-              <button
-                type="button"
-                onClick={() => setRollingLimit((v) => v + 30)}
-                className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#0F52BA] hover:bg-blue-50 shadow-xs transition"
-              >
-                展开全部常年招录院校（剩余 {rollingChannelsList.length - rollingLimit} 所）
-              </button>
+              {favoritesList.map((item) => renderNoticeCard(item))}
             </div>
           )}
         </div>
       ) : (
-        /* DEFAULT HOMEPAGE: 1. Cloud Verified Counselor Feed -> 2. Open Counselor Notices -> 3. Upcoming Counselor Schools */
         <div className="space-y-4">
-          {/* Cross-tab hint if user searched a private/vocational rolling college */}
-          {search.trim() && rollingChannelsList.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setViewTab('rolling')}
-              className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"
-            >
-              在「常年滚动收简历院校」中还找到 {rollingChannelsList.length} 所匹配高校 → 点击查看
-            </button>
+          {/* BLOCK A: Cloud Daily Auto-Crawled Counselor Announcements */}
+          {sectionScope !== 'upcoming' && (
+            <div className="rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/60 border border-blue-200/90 p-3.5 shadow-xs space-y-2.5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F52BA] text-white text-[11px] font-bold">
+                      <Radar className="w-3 h-3" />
+                      <span>云端每日自动巡检 · 仅限辅导员</span>
+                    </span>
+                    <span className="text-xs font-bold text-slate-900">
+                      最新抓取动态 ({filteredCloudItems.length})
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 mt-1">
+                    最近云端核验：{formatCloudTimestamp(cloudFeed?.updatedAt)}
+                    {cloudFeed && cloudFeed.checkedCount > 0 && (
+                      <span> · 每日早/午/晚3次自动抓取并剔除非辅导员岗位</span>
+                    )}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowHubDiagnostics((v) => !v)}
+                  className="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-[#0F52BA] text-[11px] font-semibold hover:bg-blue-50 flex items-center gap-1 shrink-0"
+                >
+                  <span>汇总站连通与直达</span>
+                  {showHubDiagnostics ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+
+              {showHubDiagnostics && (
+                <div className="rounded-xl bg-white border border-slate-200 p-2.5 space-y-1.5 text-xs">
+                  <div className="text-[11px] text-slate-500 pb-1 border-b border-slate-100">
+                    GitHub 云端自动扫描汇总站并逐篇核验正文是否含“辅导员”岗；对海外机房超时的省内官网可点右侧「直达」在手机查看：
+                  </div>
+                  <div className="divide-y divide-slate-100 max-h-56 overflow-y-auto">
+                    {(cloudFeed?.hubStatuses || []).map((hub) => (
+                      <div
+                        key={hub.sourceId}
+                        className="py-1.5 flex items-center justify-between gap-2 text-[11px]"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-800 truncate">
+                            {hub.sourceName}
+                          </div>
+                          <div className="text-[10px] text-slate-500 truncate">
+                            {hub.status === 'ok'
+                              ? `检出 ${hub.foundCount} 条核实含辅导员公告`
+                              : hub.message || '静态页无新增辅导员公告'}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                              hub.status === 'ok' && hub.foundCount > 0
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : hub.status === 'ok' || hub.status === 'empty'
+                                  ? 'bg-slate-100 text-slate-600'
+                                  : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            }`}
+                          >
+                            {hub.status === 'ok' && hub.foundCount > 0
+                              ? `${hub.foundCount}条辅导员`
+                              : hub.status === 'ok' || hub.status === 'empty'
+                                ? '无新增'
+                                : '海外受限'}
+                          </span>
+                          {hub.url && (
+                            <a
+                              href={hub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2 py-0.5 rounded bg-blue-50 text-[#0F52BA] font-semibold hover:bg-blue-100 inline-flex items-center gap-0.5"
+                            >
+                              <span>直达</span>
+                              <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {filteredCloudItems.length > 0 ? (
+                <div className="space-y-1.5">
+                  {visibleCloudItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-xl bg-white border border-slate-200/90 hover:border-[#0F52BA] px-3 py-2 transition group"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-1 mb-0.5">
+                            <span className="px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                              {item.roleTag || '高校辅导员'}
+                            </span>
+                            <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
+                              {item.city}
+                            </span>
+                            {item.deadlineDate && (
+                              <span className="px-1.5 py-0.2 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold">
+                                截止 {item.deadlineDate}
+                              </span>
+                            )}
+                            <span className="text-[10px] text-slate-500 truncate">
+                              {item.sourceName}
+                            </span>
+                          </div>
+                          <div className="text-xs sm:text-[13px] font-semibold text-slate-900 group-hover:text-[#0F52BA] leading-snug line-clamp-2">
+                            {item.title}
+                          </div>
+                        </div>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
+                          {item.publishedDate && (
+                            <span className="text-[10px] font-semibold text-[#0F52BA] bg-blue-50 px-1.5 py-0.5 rounded">
+                              {item.publishedDate}
+                            </span>
+                          )}
+                          <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0F52BA]" />
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+
+                  {filteredCloudItems.length > 8 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllCloudItems((v) => !v)}
+                      className="w-full py-1.5 rounded-xl bg-white/80 border border-blue-200 text-xs font-semibold text-[#0F52BA] hover:bg-blue-50 transition"
+                    >
+                      {showAllCloudItems
+                        ? '收起部分动态'
+                        : `展开全部 ${filteredCloudItems.length} 条辅导员最新公告`}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="rounded-xl bg-white/90 border border-slate-200/80 px-3 py-2.5 text-xs text-slate-600">
+                  当前筛选下暂无匹配抓取链接，可直接点击下方核心汇总站查看原站：
+                </div>
+              )}
+
+              <div className="pt-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <span className="text-[10px] font-semibold text-slate-500 shrink-0">
+                  辅导员汇总直达:
+                </span>
+                {coreHubs.map((hub) => (
+                  <a
+                    key={hub.id}
+                    href={hub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-[#0F52BA] hover:text-[#0F52BA] whitespace-nowrap inline-flex items-center gap-1 shrink-0"
+                  >
+                    <span>{hub.name.split(/[（·]/)[0].trim()}</span>
+                    <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
+                  </a>
+                ))}
+              </div>
+            </div>
           )}
 
-          {/* BLOCK A: Cloud Daily Auto-Crawled Counselor Announcements */}
-          <div className="rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/60 border border-blue-200/90 p-3.5 shadow-xs space-y-2.5">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F52BA] text-white text-[11px] font-bold">
-                    <Radar className="w-3 h-3" />
-                    <span>云端每日自动巡检 · 仅限辅导员</span>
-                  </span>
-                  <span className="text-xs font-bold text-slate-900">
-                    核实含辅导员岗公告 ({filteredCloudItems.length})
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-600 mt-1">
-                  最近云端核验：{formatCloudTimestamp(cloudFeed?.updatedAt)}
-                  {cloudFeed && cloudFeed.checkedCount > 0 && (
-                    <span>
-                      {' '}
-                      · 已自动剔除纯专任教师/教辅/企事业等非辅导员公告
-                    </span>
-                  )}
+          {/* BLOCK B: Unified Currently Open Registration + Resume-Accepting Schools */}
+          {sectionScope !== 'upcoming' && (
+            <div className="space-y-2.5">
+              <div className="px-0.5">
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  <Flame className="w-4 h-4 text-[#D9483B]" />
+                  <span>当前正在报名与投简历的高校辅导员（{activeRecruitingList.length} 所）</span>
+                </h2>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  包含写明截止日期的限时网报院校，以及正在接收邮箱/系统简历（随到随审、招满即止）的在招院校
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setShowHubDiagnostics((v) => !v)}
-                className="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-[#0F52BA] text-[11px] font-semibold hover:bg-blue-50 flex items-center gap-1 shrink-0"
-              >
-                <span>汇总站连通与直达</span>
-                {showHubDiagnostics ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                )}
-              </button>
-            </div>
-
-            {showHubDiagnostics && (
-              <div className="rounded-xl bg-white border border-slate-200 p-2.5 space-y-1.5 text-xs">
-                <div className="text-[11px] text-slate-500 pb-1 border-b border-slate-100">
-                  GitHub 云端每日早/午/晚 3 次自动扫描汇总站并逐篇核验正文是否含“辅导员”岗；对海外机房超时的省内官网可点右侧「直达」在手机查看：
+              {activeRecruitingList.length === 0 ? (
+                <div className="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs text-slate-500">
+                  当前筛选条件下暂无正在报名或接收简历的院校。
                 </div>
-                <div className="divide-y divide-slate-100 max-h-56 overflow-y-auto">
-                  {(cloudFeed?.hubStatuses || []).map((hub) => (
-                    <div
-                      key={hub.sourceId}
-                      className="py-1.5 flex items-center justify-between gap-2 text-[11px]"
-                    >
-                      <div className="min-w-0">
-                        <div className="font-semibold text-slate-800 truncate">{hub.sourceName}</div>
-                        <div className="text-[10px] text-slate-500 truncate">
-                          {hub.status === 'ok'
-                            ? `检出 ${hub.foundCount} 条核实含辅导员公告`
-                            : hub.message || '静态页无新增辅导员公告'}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                            hub.status === 'ok' && hub.foundCount > 0
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : hub.status === 'ok' || hub.status === 'empty'
-                                ? 'bg-slate-100 text-slate-600'
-                                : 'bg-amber-50 text-amber-700 border border-amber-200'
-                          }`}
-                        >
-                          {hub.status === 'ok' && hub.foundCount > 0
-                            ? `${hub.foundCount}条辅导员`
-                            : hub.status === 'ok' || hub.status === 'empty'
-                              ? '无新增'
-                              : '海外受限'}
-                        </span>
-                        {hub.url && (
-                          <a
-                            href={hub.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-2 py-0.5 rounded bg-blue-50 text-[#0F52BA] font-semibold hover:bg-blue-100 inline-flex items-center gap-0.5"
-                          >
-                            <span>直达</span>
-                            <ExternalLink className="w-2.5 h-2.5" />
-                          </a>
-                        )}
-                      </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
+                    {activeRecruitingList
+                      .slice(0, activeLimit)
+                      .map((item) => renderNoticeCard(item))}
+                  </div>
+                  {activeRecruitingList.length > activeLimit && (
+                    <div className="flex justify-center pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setActiveLimit((v) => v + 30)}
+                        className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 shadow-xs transition"
+                      >
+                        展开其余正在接收简历的院校（含民办高职，剩余{' '}
+                        {activeRecruitingList.length - activeLimit} 所）
+                      </button>
                     </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {filteredCloudItems.length > 0 ? (
-              <div className="space-y-1.5">
-                {visibleCloudItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block rounded-xl bg-white border border-slate-200/90 hover:border-[#0F52BA] px-3 py-2 transition group"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1 mb-0.5">
-                          <span className="px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
-                            {item.roleTag || '高校辅导员'}
-                          </span>
-                          <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
-                            {item.city}
-                          </span>
-                          {item.deadlineDate && (
-                            <span className="px-1.5 py-0.2 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold">
-                              截止 {item.deadlineDate}
-                            </span>
-                          )}
-                          <span className="text-[10px] text-slate-500 truncate">
-                            {item.sourceName}
-                          </span>
-                        </div>
-                        <div className="text-xs sm:text-[13px] font-semibold text-slate-900 group-hover:text-[#0F52BA] leading-snug line-clamp-2">
-                          {item.title}
-                        </div>
-                      </div>
-                      <div className="flex flex-col items-end gap-1 shrink-0">
-                        {item.publishedDate && (
-                          <span className="text-[10px] font-semibold text-[#0F52BA] bg-blue-50 px-1.5 py-0.5 rounded">
-                            {item.publishedDate}
-                          </span>
-                        )}
-                        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0F52BA]" />
-                      </div>
-                    </div>
-                  </a>
-                ))}
-
-                {filteredCloudItems.length > 8 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllCloudItems((v) => !v)}
-                    className="w-full py-1.5 rounded-xl bg-white/80 border border-blue-200 text-xs font-semibold text-[#0F52BA] hover:bg-blue-50 transition"
-                  >
-                    {showAllCloudItems
-                      ? '收起部分动态'
-                      : `展开全部 ${filteredCloudItems.length} 条辅导员最新公告`}
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="rounded-xl bg-white/90 border border-slate-200/80 px-3 py-2.5 text-xs text-slate-600">
-                当前筛选下暂无新抓到的限时辅导员链接，可直接点击下方核心汇总站查看原站：
-              </div>
-            )}
-
-            <div className="pt-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <span className="text-[10px] font-semibold text-slate-500 shrink-0">辅导员汇总直达:</span>
-              {coreHubs.map((hub) => (
-                <a
-                  key={hub.id}
-                  href={hub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-[#0F52BA] hover:text-[#0F52BA] whitespace-nowrap inline-flex items-center gap-1 shrink-0"
-                >
-                  <span>{hub.name.split(/[（·]/)[0].trim()}</span>
-                  <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
-                </a>
-              ))}
+                  )}
+                </>
+              )}
             </div>
-          </div>
-
-          {/* BLOCK B: Currently Open Timed Counselor Announcements */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between px-0.5">
-              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <Flame className="w-4 h-4 text-[#D9483B]" />
-                <span>当前正在限时报名的高校辅导员（{openTimedList.length}）</span>
-              </h2>
-            </div>
-
-            {openTimedList.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs text-slate-500">
-                当前筛选条件下暂无正在网报的限时高校，请查看上方自动抓取动态或下方即将开启报名高校。
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
-                {openTimedList.map((item) => renderNoticeCard(item, 'open'))}
-              </div>
-            )}
-          </div>
+          )}
 
           {/* BLOCK C: Upcoming Registration Fujian Universities (Listed directly below!) */}
-          <div className="space-y-2.5 pt-2 border-t border-slate-200/80">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-              <div>
+          {sectionScope !== 'active' && (
+            <div className="space-y-2.5 pt-2 border-t border-slate-200/80">
+              <div className="px-0.5">
                 <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                   <CalendarClock className="w-4 h-4 text-[#0F52BA]" />
                   <span>即将开启报名的福建高校（{upcomingSchoolsList.length} 所公办高校春招排期）</span>
                 </h2>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  按各校历年辅导员发布批次从近到远排列（1—3月早春批 → 2—4月省属重点主力批 → 3—5月省/市统招批），提前对照条件备齐党员与学生干部证明
+                  按各校历年辅导员发布批次从近到远排列（1—3月早春批 → 2—4月省属重点主力批 → 3—5月省/市统招批），提前备齐党员与学生干部证明
                 </p>
               </div>
-            </div>
 
-            {upcomingSchoolsList.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs text-slate-500">
-                没有匹配当前筛选条件的待报名公办高校。
-              </div>
-            ) : (
-              <>
-                <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
-                  {upcomingSchoolsList
-                    .slice(0, upcomingLimit)
-                    .map((item) => renderNoticeCard(item, 'upcoming'))}
+              {upcomingSchoolsList.length === 0 ? (
+                <div className="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs text-slate-500">
+                  没有匹配当前筛选条件的待报名公办高校。
                 </div>
-
-                {upcomingSchoolsList.length > upcomingLimit && (
-                  <div className="flex justify-center pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setUpcomingLimit((v) => v + 40)}
-                      className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#0F52BA] hover:bg-blue-50 shadow-xs transition"
-                    >
-                      展开其余即将报名高校（含省内公办高职，剩余{' '}
-                      {upcomingSchoolsList.length - upcomingLimit} 所）
-                    </button>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 @xl:grid-cols-2 gap-3">
+                    {upcomingSchoolsList
+                      .slice(0, upcomingLimit)
+                      .map((item) => renderNoticeCard(item))}
                   </div>
-                )}
-              </>
-            )}
-          </div>
+
+                  {upcomingSchoolsList.length > upcomingLimit && (
+                    <div className="flex justify-center pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setUpcomingLimit((v) => v + 40)}
+                        className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#0F52BA] hover:bg-blue-50 shadow-xs transition"
+                      >
+                        展开其余即将报名高校（含省内公办高职，剩余{' '}
+                        {upcomingSchoolsList.length - upcomingLimit} 所）
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          )}
         </div>
       )}
 

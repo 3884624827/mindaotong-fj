@@ -13,7 +13,7 @@ import { SEED_QUESTIONS } from '../data/seedQuestions';
 import { SEED_SOURCES } from '../data/seedSources';
 
 const LOCAL_STORAGE_KEY = 'mindaotong_state_v4';
-const CLIENT_SCHEMA_VERSION = 7;
+const CLIENT_SCHEMA_VERSION = 8;
 
 export const DEFAULT_PROFILE: CandidateProfile = {
   education: '硕士研究生',
@@ -115,13 +115,7 @@ export function loadLocalFallback(): AppBootstrapData {
       const seedById = new Map(seed.notices.map((n) => [n.id, n]));
       const nextNotices = parsed.notices
         .filter((n) => !legacyIds.has(n.id))
-        .map((n) => {
-          const seedMatch = seedById.get(n.id);
-          if (seedMatch && (seedMatch.isDemo || ['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling'].includes(n.id))) {
-            return seedMatch;
-          }
-          return n;
-        });
+        .map((n) => (seedById.has(n.id) ? seedById.get(n.id)! : n));
       const existingIds = new Set(nextNotices.map((n) => n.id));
       for (const sNotice of seed.notices) {
         if (!existingIds.has(sNotice.id)) nextNotices.push(sNotice);
