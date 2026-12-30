@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Check, Info, X } from 'lucide-react';
 import { CandidateProfile, FujianCity } from '../types';
+import { ModalPortal } from './ModalPortal';
 
 interface ProfileModalProps {
   open: boolean;
@@ -25,15 +26,6 @@ const ALL_CITIES: FujianCity[] = [
 export const ProfileModal: React.FC<ProfileModalProps> = ({ open, profile, onClose, onSave }) => {
   const [draft, setDraft] = useState<CandidateProfile>(profile);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
   if (!open) return null;
 
   const toggleCity = (city: FujianCity) => {
@@ -46,13 +38,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, profile, onClo
   };
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
-    >
-      <div className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[90vh] flex flex-col overflow-hidden">
+    <ModalPortal open={open} onClose={onClose} maxWidthClass="sm:max-w-lg">
         <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 className="font-bold text-slate-900 text-base">设置个人报考条件</h2>
@@ -202,7 +188,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, profile, onClo
           </div>
         </div>
 
-        <div className="p-4 border-t border-slate-100 flex gap-2 bg-slate-50">
+        <div
+          className="p-4 border-t border-slate-100 flex gap-2 bg-slate-50"
+          style={{ paddingBottom: 'max(1rem, var(--safe-bottom))' }}
+        >
           <button
             type="button"
             onClick={onClose}
@@ -221,7 +210,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, profile, onClo
             保存并刷新匹配度
           </button>
         </div>
-      </div>
-    </div>
+    </ModalPortal>
   );
 };

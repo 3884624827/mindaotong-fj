@@ -165,11 +165,11 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
 
         {/* Scrollable Content Area */}
         <main
-          className={`@container flex-1 overflow-y-auto px-3 sm:px-4 pt-3 ${
-            previewMobile ? 'pb-20' : 'pb-20 md:pb-8'
+          className={`flex-1 px-3 sm:px-4 pt-3 ${
+            previewMobile ? 'overflow-y-auto pb-20' : 'pb-24 md:pb-8'
           }`}
         >
-          {children}
+          <div className="@container">{children}</div>
         </main>
 
         {/* Bottom Mini-Program TabBar (Always shown on mobile & in mobile preview frame) */}

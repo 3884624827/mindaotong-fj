@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   BookOpenCheck,
@@ -12,6 +12,7 @@ import {
 import { CandidateProfile, NoticeTrack, RecruitmentNotice, TrackStage } from '../types';
 import { evaluateMatch } from '../utils/matcher';
 import { getCountdownLabel } from '../utils/dateUtils';
+import { ModalPortal } from './ModalPortal';
 
 interface NoticeDetailModalProps {
   notice: RecruitmentNotice | null;
@@ -41,15 +42,6 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
   const [noteInput, setNoteInput] = useState(track?.note || '');
   const [stageInput, setStageInput] = useState<TrackStage>(track?.stage || '未跟踪');
 
-  useEffect(() => {
-    if (!notice) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [notice, onClose]);
-
   if (!notice) return null;
 
   const match = evaluateMatch(notice, profile);
@@ -61,14 +53,8 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
   };
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
-    >
-      <div className="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
-        {/* Header */}
+    <ModalPortal open={Boolean(notice)} onClose={onClose} maxWidthClass="sm:max-w-2xl">
+      {/* Header */}
         <div className="px-4 py-3.5 border-b border-slate-100 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 mb-1">
@@ -282,7 +268,10 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3.5 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center gap-2">
+        <div
+          className="p-3.5 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center gap-2"
+          style={{ paddingBottom: 'max(0.875rem, var(--safe-bottom))' }}
+        >
           <button
             type="button"
             onClick={() => onToggleFavorite(notice.id)}
@@ -330,7 +319,6 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
-      </div>
-    </div>
+    </ModalPortal>
   );
 };

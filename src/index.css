@@ -18,3 +18,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.modal-sheet {
+  max-height: 88vh;
+  max-height: 88dvh;
+}

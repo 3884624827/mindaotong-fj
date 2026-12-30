@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { X } from 'lucide-react';
 import { CandidateProfile, RecruitmentNotice } from '../types';
 import { evaluateMatch } from '../utils/matcher';
+import { ModalPortal } from './ModalPortal';
 
 interface CompareModalProps {
   notices: RecruitmentNotice[];
@@ -16,15 +17,6 @@ export const CompareModal: React.FC<CompareModalProps> = ({
   onClose,
   onRemove,
 }) => {
-  useEffect(() => {
-    if (notices.length === 0) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [notices.length, onClose]);
-
   if (notices.length === 0) return null;
 
   const rows: Array<{ label: string; render: (n: RecruitmentNotice) => React.ReactNode }> = [
@@ -101,13 +93,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
   ];
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
-    >
-      <div className="bg-white w-full sm:max-w-4xl rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[90vh] flex flex-col overflow-hidden">
+    <ModalPortal open={notices.length > 0} onClose={onClose} maxWidthClass="sm:max-w-4xl">
         <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 className="font-bold text-slate-900 text-base">院校报考条件横向对比</h2>
@@ -169,7 +155,6 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+    </ModalPortal>
   );
 };
