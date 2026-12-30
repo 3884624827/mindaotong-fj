@@ -88,7 +88,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                   </span>
                 </div>
                 <p className="text-[11px] text-blue-100/90 truncate">
-                  福建辅导员 · 省考 · 事业编招考备考助手
+                  福建高校专职辅导员招考与笔试备考助手
                 </p>
               </div>
             </div>

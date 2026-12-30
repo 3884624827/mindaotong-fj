@@ -23,7 +23,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(__dirname, 'data');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7;
 
 const DEFAULT_PROFILE = {
   education: '硕士研究生',
@@ -82,12 +82,17 @@ function migrateStoreIfNeeded(parsed) {
 
   if ((parsed.schemaVersion || 1) < SCHEMA_VERSION) {
     dirty = true;
-    const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel']);
-    const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling']);
+    const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel', 'gulou-wj-2027-b1']);
     const seedById = new Map(SEED_NOTICES.map((n) => [n.id, n]));
     const filteredLegacy = normalizedNotices
       .filter((n) => !legacyIds.has(n.id))
-      .map((n) => (refreshSeedIds.has(n.id) && seedById.has(n.id) ? structuredClone(seedById.get(n.id)) : n));
+      .map((n) => {
+        const seedMatch = seedById.get(n.id);
+        if (seedMatch && (seedMatch.isDemo || ['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling'].includes(n.id))) {
+          return structuredClone(seedMatch);
+        }
+        return n;
+      });
     normalizedNotices.length = 0;
     normalizedNotices.push(...filteredLegacy);
     const existingIds = new Set(normalizedNotices.map((n) => n.id));

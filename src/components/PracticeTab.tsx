@@ -37,14 +37,12 @@ type PracticeMode = 'topic' | 'recite' | 'mock' | 'errorbook';
 type TopicScope = 'all' | 'unanswered' | 'wrong';
 type QuestionTrackFilter = '全部' | ExamTrack | '通用公共';
 
-const TRACK_FILTERS: QuestionTrackFilter[] = ['全部', '高校辅导员', '福建省考', '福建事业编', '通用公共'];
+const TRACK_FILTERS: QuestionTrackFilter[] = ['全部', '高校辅导员', '通用公共'];
 
 const CATEGORIES: Array<'全部' | QuestionCategory> = [
   '全部',
   '43号令与辅导员实务',
   '高校思政与教育法规',
-  '省考行测与申论',
-  '事业编综合与条例',
   '党史党建与时政',
   '公基与职业能力',
   '案例与简答自测',

@@ -312,33 +312,87 @@ export function App() {
     }
   };
 
+  const counselorNotices = useMemo(
+    () => data.notices.filter((n) => n.examTrack === '高校辅导员'),
+    [data.notices],
+  );
+
+  const counselorNoticeIds = useMemo(
+    () => new Set(counselorNotices.map((n) => n.id)),
+    [counselorNotices],
+  );
+
+  const counselorFavoriteIds = useMemo(
+    () => data.progress.favoritesNoticeIds.filter((id) => counselorNoticeIds.has(id)),
+    [data.progress.favoritesNoticeIds, counselorNoticeIds],
+  );
+
+  const counselorSources = useMemo(
+    () =>
+      data.sources.filter(
+        (s) =>
+          s.id !== 'src-fjgwy' &&
+          s.id !== 'src-fzrsrc' &&
+          (s.examTrack === '高校辅导员' || s.isCoreHub),
+      ),
+    [data.sources],
+  );
+
+  const counselorQuestions = useMemo(
+    () =>
+      data.questions.filter(
+        (q) => q.examTrack === '高校辅导员' || q.examTrack === '通用公共',
+      ),
+    [data.questions],
+  );
+
+  const counselorPatrol = useMemo(
+    () => ({
+      ...data.patrol,
+      inbox: data.patrol.inbox.filter(
+        (item) => item.examTrack === '高校辅导员' || /辅导员/.test(item.title),
+      ),
+    }),
+    [data.patrol],
+  );
+
+  const counselorCloudFeed = useMemo<CloudLiveFeed | null>(() => {
+    if (!cloudFeed) return null;
+    const items = cloudFeed.items.filter(
+      (item) => item.examTrack === '高校辅导员' || /辅导员/.test(item.title) || Boolean(item.roleTag),
+    );
+    return { ...cloudFeed, totalItems: items.length, items };
+  }, [cloudFeed]);
+
   const activeNoticesCount = useMemo(() => {
-    const realTimedOpen = data.notices.filter(
+    const realTimedOpen = counselorNotices.filter(
       (n) => !n.isDemo && !n.isRolling && getNoticePhase(n) !== '已截止/参考',
     ).length;
-    return realTimedOpen + (cloudFeed?.items.length || 0);
-  }, [data.notices, cloudFeed]);
+    return realTimedOpen + (counselorCloudFeed?.items.length || 0);
+  }, [counselorNotices, counselorCloudFeed]);
 
   const wrongBookCount = useMemo(
     () =>
-      Object.values(data.progress.answeredQuestions).filter((v) => v.wrongCount > 0 && !v.mastered)
-        .length,
-    [data.progress.answeredQuestions],
+      counselorQuestions.filter((q) => {
+        const v = data.progress.answeredQuestions[q.id];
+        return Boolean(v && v.wrongCount > 0 && !v.mastered);
+      }).length,
+    [counselorQuestions, data.progress.answeredQuestions],
   );
 
   const pendingPatrolCount = useMemo(
-    () => data.patrol.inbox.filter((item) => item.status === 'pending').length,
-    [data.patrol.inbox],
+    () => counselorPatrol.inbox.filter((item) => item.status === 'pending').length,
+    [counselorPatrol.inbox],
   );
 
   const selectedNotice = useMemo(
-    () => data.notices.find((n) => n.id === selectedNoticeId) || null,
-    [data.notices, selectedNoticeId],
+    () => counselorNotices.find((n) => n.id === selectedNoticeId) || null,
+    [counselorNotices, selectedNoticeId],
   );
 
   const comparedNotices = useMemo(
-    () => data.notices.filter((n) => compareIds.includes(n.id)),
-    [data.notices, compareIds],
+    () => counselorNotices.filter((n) => compareIds.includes(n.id)),
+    [counselorNotices, compareIds],
   );
 
   return (
@@ -361,12 +415,12 @@ export function App() {
         <>
           {activeTab === 'notices' && (
             <NoticesTab
-              notices={data.notices}
-              sources={data.sources}
-              cloudFeed={cloudFeed}
-              patrolInbox={data.patrol.inbox}
+              notices={counselorNotices}
+              sources={counselorSources}
+              cloudFeed={counselorCloudFeed}
+              patrolInbox={counselorPatrol.inbox}
               profile={data.profile}
-              favoriteIds={data.progress.favoritesNoticeIds}
+              favoriteIds={counselorFavoriteIds}
               tracks={data.progress.noticeTracks}
               compareIds={compareIds}
               onToggleFavorite={handleToggleFavoriteNotice}
@@ -380,8 +434,8 @@ export function App() {
 
           {activeTab === 'calendar' && (
             <CalendarTab
-              notices={data.notices}
-              favoriteIds={data.progress.favoritesNoticeIds}
+              notices={counselorNotices}
+              favoriteIds={counselorFavoriteIds}
               reminders={data.progress.customReminders}
               onAddReminder={handleAddReminder}
               onDeleteReminder={handleDeleteReminder}
@@ -391,7 +445,7 @@ export function App() {
 
           {activeTab === 'practice' && (
             <PracticeTab
-              questions={data.questions}
+              questions={counselorQuestions}
               progress={data.progress}
               onRecordAnswer={handleRecordAnswer}
               onToggleFavoriteQuestion={handleToggleFavoriteQuestion}
@@ -402,8 +456,8 @@ export function App() {
 
           {activeTab === 'manage' && (
             <ManageTab
-              sources={data.sources}
-              patrol={data.patrol}
+              sources={counselorSources}
+              patrol={counselorPatrol}
               serverConnected={serverConnected}
               onSaveNotice={handleSaveNotice}
               onImportQuestions={handleImportQuestions}

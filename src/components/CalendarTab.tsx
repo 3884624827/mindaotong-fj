@@ -6,7 +6,7 @@ import {
   Download,
   Trash2,
 } from 'lucide-react';
-import { CustomReminder, ExamTrack, RecruitmentNotice } from '../types';
+import { CustomReminder, RecruitmentNotice } from '../types';
 import {
   buildCalendarEvents,
   CalendarEventItem,
@@ -39,7 +39,6 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
   const [viewMonth, setViewMonth] = useState(() => Number(todayStr.slice(5, 7)) - 1);
   const [selectedDate, setSelectedDate] = useState(todayStr);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [trackFilter, setTrackFilter] = useState<'全部' | ExamTrack>('全部');
 
   const [remTitle, setRemTitle] = useState('');
   const [remDate, setRemDate] = useState(todayStr);
@@ -47,11 +46,11 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
 
   const scopedNotices = useMemo(() => {
     return notices.filter((n) => {
-      if (trackFilter !== '全部' && n.examTrack !== trackFilter) return false;
+      if (n.isDemo) return false;
       if (onlyFavorites && !favoriteIds.includes(n.id)) return false;
       return true;
     });
-  }, [notices, favoriteIds, onlyFavorites, trackFilter]);
+  }, [notices, favoriteIds, onlyFavorites]);
 
   const events = useMemo(
     () => buildCalendarEvents(scopedNotices, reminders),
@@ -149,21 +148,8 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(['全部', '高校辅导员', '福建省考', '福建事业编'] as const).map((tr) => (
-            <button
-              key={tr}
-              type="button"
-              onClick={() => setTrackFilter(tr)}
-              className={`px-2.5 py-1 rounded-full text-xs font-medium border transition ${
-                trackFilter === tr
-                  ? 'bg-[#0F52BA] text-white border-[#0F52BA]'
-                  : 'bg-slate-50 text-slate-600 border-slate-200'
-              }`}
-            >
-              {tr === '全部' ? '全部分类' : tr}
-            </button>
-          ))}
+        <div className="text-xs text-slate-500">
+          仅展示已发布真实截止日期的福建高校辅导员招考日程与你的自定义备考提醒（未出具体日期的待报名院校见首页排期表）。
         </div>
       </div>
 

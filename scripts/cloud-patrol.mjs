@@ -1,14 +1,52 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SEED_SOURCES } from '../src/data/seedSources.ts';
+import { decodeHtmlBuffer, detectAntiBotChallenge } from '../server/parsers.mjs';
 import {
   DEFAULT_PATROL_KEYWORDS,
-  DEFAULT_PATROL_SOURCE_IDS,
   inspectSingleSource,
+  isSafeExternalHttpUrl,
   runWithConcurrency,
 } from '../server/patrol.mjs';
 
+const FEED_FILTER_VERSION = 4;
 const CITY_NAMES = ['福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'];
+
+// Counselor-focused patrol targets: core university recruitment hubs + Fujian university HR sites
+const COUNSELOR_PATROL_IDS = [
+  'src-gaoxiaojob',
+  'src-fjsrs-sy',
+  'src-fjsrs-zpgs',
+  'src-fjksbm',
+  'src-fj99-sy',
+  'src-hxrc',
+  'src-xmu',
+  'src-fzu',
+  'src-hqu',
+  'src-tjufz',
+  'src-fjnu',
+  'src-fafu',
+  'src-jmu',
+  'src-mnnu',
+  'src-fjut',
+  'src-qztc',
+  'src-xmut',
+  'src-fjjxu',
+  'src-fjbu',
+  'src-fdzcxy',
+  'src-cuc-fjnu',
+  'src-cyxy-jmu',
+  'src-ygu',
+  'src-fzfu',
+  'src-fzgsxy',
+  'src-xit',
+  'src-yeu',
+];
+
+const DIRECT_COUNSELOR_TITLE_REGEX = /辅导员|学生工作|学工部|学工处|书院导师/;
+const COLLEGE_ORG_REGEX = /大学|学院|高职|高等专科|省属事业单位公开招聘/;
+const NON_COUNSELOR_ONLY_TITLE_REGEX =
+  /副院长|院长|系主任|学系主任|学科带头人|学术带头人|博士后|科研助理|实验员|实验技术|图书|档案|财务|会计|审计|校医|医护|后勤|基建|保卫|宿管|银龄|附属.*医院|第一医院|第二医院|附属中学|附中|附小|幼儿园|继续教育学院|国际教育学院.*教师|(?:英语|法学|会计|数学|物理|体育|音乐|美术|计算机|公共卫生).*教师|专任教师招聘|高层次人才拟聘|拟聘.*公示|资格复审|中学|小学|国资委|卫健|气象局|城建|集团|公司/i;
 
 function parseArgs(argv) {
   let outPath = 'public/live-feed.json';
@@ -23,34 +61,66 @@ function parseArgs(argv) {
   return { outPath, prevPath };
 }
 
-function inferTrack(title, fallbackTrack) {
-  if (/辅导员|学生工作|思政/.test(title)) {
-    return '高校辅导员';
-  }
-  if (/公务员|选调生|参公|考试录用公务员/.test(title)) {
-    return '福建省考';
-  }
-  if (/(?:大学|学院|高职|职业技术)/.test(title) && !/医院|附属中学|中学|小学|公司/.test(title)) {
-    return '高校辅导员';
-  }
-  if (/事业单位|编外|卫健|教育局|人社|医院|中学|教师|国资委|集团|公司/.test(title)) {
-    return '福建事业编';
-  }
-  return fallbackTrack;
-}
-
 function inferCity(title, fallbackCity) {
   for (const c of CITY_NAMES) {
     if (title.includes(c)) return c;
   }
-  if (/长乐|闽侯|福清|鼓楼|台江|仓山|晋安|马尾/.test(title)) return '福州';
-  if (/集美|思明|湖里|海沧|同安|翔安/.test(title)) return '厦门';
-  if (/晋江|石狮|南安|丰泽|鲤城|仰恩/.test(title)) return '泉州';
+  if (/长乐|闽侯|福清|鼓楼|仓山|马尾|阳光学院|福耀|江夏|商学院|至诚|协和/.test(title)) return '福州';
+  if (/集美|思明|翔安|嘉庚|华厦/.test(title)) return '厦门';
+  if (/晋江|石狮|南安|仰恩|华侨大学/.test(title)) return '泉州';
   if (/武夷/.test(title)) return '南平';
   return fallbackCity === '省属统招' ? '省直/全省' : fallbackCity;
 }
 
-const FEED_FILTER_VERSION = 3;
+function normalizeDateToken(y, m, d) {
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+function extractDeadlineFromBody(bodyText) {
+  const regex =
+    /(?:截止(?:时间|日期)?|报名时间|截至|前将|于)[^。；\n]{0,36}?(202[6-9])\s*[年./-]\s*(1[0-2]|0?[1-9])\s*[月./-]\s*([12]\d|3[01]|0?[1-9])(?!\d)\s*日?/;
+  const m = bodyText.match(regex);
+  if (!m) return undefined;
+  return normalizeDateToken(m[1], m[2], m[3]);
+}
+
+async function verifyDetailPageForCounselor(url) {
+  if (!isSafeExternalHttpUrl(url)) return { hasCounselor: false };
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: AbortSignal.timeout(9000),
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+        'Accept-Language': 'zh-CN,zh;q=0.9',
+      },
+    });
+    if (!res.ok) return { hasCounselor: false };
+    const html = decodeHtmlBuffer(
+      await res.arrayBuffer(),
+      res.headers.get('content-type') || '',
+    );
+    if (detectAntiBotChallenge(res.status, html)) return { hasCounselor: false };
+
+    // Strip scripts, styles, nav/aside/footer, AND all <a>...</a> recommendation links
+    // so sidebar related-job links never trigger false counselor matches.
+    const bodyOnly = html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<(?:nav|aside|footer)\b[^>]*>[\s\S]*?<\/(?:nav|aside|footer)>/gi, ' ')
+      .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+
+    const hasCounselor = /辅导员/.test(bodyOnly);
+    const deadlineDate = hasCounselor ? extractDeadlineFromBody(bodyOnly) : undefined;
+    return { hasCounselor, deadlineDate };
+  } catch {
+    return { hasCounselor: false };
+  }
+}
 
 function loadPreviousItems(prevPath, outPath) {
   for (const candidate of [prevPath, outPath]) {
@@ -73,13 +143,12 @@ function loadPreviousItems(prevPath, outPath) {
 
 async function main() {
   const { outPath, prevPath } = parseArgs(process.argv);
-  const targetIds = new Set([
-    ...SEED_SOURCES.filter((s) => s.isCoreHub).map((s) => s.id),
-    ...DEFAULT_PATROL_SOURCE_IDS,
-  ]);
-  const targets = SEED_SOURCES.filter((s) => targetIds.has(s.id));
+  const idSet = new Set(COUNSELOR_PATROL_IDS);
+  const targets = SEED_SOURCES.filter((s) => idSet.has(s.id));
 
-  console.log(`[CloudPatrol] Inspecting ${targets.length} core Fujian hubs & HR portals...`);
+  console.log(
+    `[CloudPatrol-CounselorOnly] Inspecting ${targets.length} Fujian counselor hubs & university HR sites...`,
+  );
   const nowIso = new Date().toISOString();
   const prevItems = loadPreviousItems(prevPath, outPath);
   const prevByUrl = new Map(prevItems.map((item) => [item.url, item]));
@@ -88,7 +157,7 @@ async function main() {
     inspectSingleSource(src, DEFAULT_PATROL_KEYWORDS),
   );
 
-  const freshItems = [];
+  const candidates = [];
   const seenUrls = new Set();
   const hubStatuses = [];
   let reachableCount = 0;
@@ -98,64 +167,103 @@ async function main() {
     if (res.status === 'ok' || res.status === 'empty') {
       reachableCount++;
     }
+
+    const acceptedFromHub = [];
+    for (const lk of res.links || []) {
+      const directCounselor = DIRECT_COUNSELOR_TITLE_REGEX.test(lk.title);
+      if (!directCounselor) {
+        if (!COLLEGE_ORG_REGEX.test(lk.title)) continue;
+        if (NON_COUNSELOR_ONLY_TITLE_REGEX.test(lk.title)) continue;
+      }
+      acceptedFromHub.push({ lk, directCounselor });
+      if (!seenUrls.has(lk.url)) {
+        seenUrls.add(lk.url);
+        candidates.push({ res, lk, directCounselor });
+      }
+    }
+
     hubStatuses.push({
       sourceId: res.sourceId,
       sourceName: res.sourceName,
-      examTrack: res.examTrack,
+      examTrack: '高校辅导员',
       url: srcMeta?.url || '',
       status: res.status,
-      foundCount: (res.links || []).length,
+      foundCount: acceptedFromHub.length,
       message: res.message,
     });
 
     console.log(
-      `  - [${res.status.toUpperCase()}] ${res.sourceName}: ${(res.links || []).length} links${
-        res.message ? ` (${res.message})` : ''
-      }`,
+      `  - [${res.status.toUpperCase()}] ${res.sourceName}: ${acceptedFromHub.length} candidate counselor links`,
     );
-
-    for (const lk of res.links || []) {
-      if (seenUrls.has(lk.url)) continue;
-      seenUrls.add(lk.url);
-      const prev = prevByUrl.get(lk.url);
-      freshItems.push({
-        id: prev?.id || `cf-${Buffer.from(lk.url).toString('base64url').slice(0, 18)}`,
-        sourceId: res.sourceId,
-        sourceName: res.sourceName,
-        examTrack: inferTrack(lk.title, res.examTrack),
-        city: inferCity(lk.title, res.city),
-        title: lk.title,
-        url: lk.url,
-        publishedDate: lk.publishedDate || prev?.publishedDate,
-        discoveredAt: prev?.discoveredAt || nowIso,
-        matchedKeywords: lk.matchedKeywords || [],
-      });
-    }
   }
 
-  // Merge recently seen items from previous runs if a portal was temporarily unreachable
+  // Deep-verify candidate links (both to confirm generic university notices actually recruit 辅导员,
+  // and to extract deadline dates when available)
+  const toVerify = candidates.slice(0, 28);
+  console.log(`[CloudPatrol-CounselorOnly] Deep-checking ${toVerify.length} candidate announcement pages...`);
+
+  const verifiedItems = [];
+  await runWithConcurrency(toVerify, 4, async (cand) => {
+    const { res, lk, directCounselor } = cand;
+    const prev = prevByUrl.get(lk.url);
+    if (prev && !directCounselor) {
+      verifiedItems.push(prev);
+      return;
+    }
+
+    const check = await verifyDetailPageForCounselor(lk.url);
+    if (!directCounselor && !check.hasCounselor) {
+      console.log(`    [SKIP non-counselor] ${lk.title}`);
+      return;
+    }
+
+    console.log(
+      `    [KEEP counselor] ${lk.title}${check.deadlineDate ? ` (deadline: ${check.deadlineDate})` : ''}`,
+    );
+    verifiedItems.push({
+      id: prev?.id || `cf-${Buffer.from(lk.url).toString('base64url').slice(0, 18)}`,
+      sourceId: res.sourceId,
+      sourceName: res.sourceName,
+      examTrack: '高校辅导员',
+      city: inferCity(lk.title, res.city),
+      title: lk.title,
+      url: lk.url,
+      publishedDate: lk.publishedDate || prev?.publishedDate,
+      deadlineDate: check.deadlineDate || prev?.deadlineDate,
+      roleTag: directCounselor ? '辅导员专项公告' : '核实含辅导员岗',
+      discoveredAt: prev?.discoveredAt || nowIso,
+      matchedKeywords: lk.matchedKeywords || [],
+    });
+  });
+
+  const finalUrlSet = new Set(verifiedItems.map((x) => x.url));
   for (const oldItem of prevItems) {
-    if (!seenUrls.has(oldItem.url) && freshItems.length < 80) {
-      seenUrls.add(oldItem.url);
-      freshItems.push(oldItem);
+    if (!finalUrlSet.has(oldItem.url) && verifiedItems.length < 50) {
+      finalUrlSet.add(oldItem.url);
+      verifiedItems.push(oldItem);
     }
   }
 
-  function itemScore(item) {
-    let s = 0;
-    const isPublicity = /拟聘|公示|资格复审|成绩/.test(item.title);
-    if (!isPublicity) s += 100;
-    if (/辅导员/.test(item.title)) s += 40;
-    if (/2027/.test(item.title)) s += 25;
-    if (item.examTrack === '高校辅导员' && !isPublicity) s += 15;
-    return s;
+  // Update hubStatuses foundCount to reflect strictly verified counselor items per source
+  const verifiedCountBySource = new Map();
+  for (const item of verifiedItems) {
+    verifiedCountBySource.set(item.sourceId, (verifiedCountBySource.get(item.sourceId) || 0) + 1);
+  }
+  for (const hub of hubStatuses) {
+    if (hub.status === 'ok') {
+      hub.foundCount = verifiedCountBySource.get(hub.sourceId) || 0;
+    }
   }
 
-  freshItems.sort((a, b) => {
-    const scoreDiff = itemScore(b) - itemScore(a);
-    if (scoreDiff !== 0) return scoreDiff;
-    const dateA = a.publishedDate && a.publishedDate.length === 10 ? a.publishedDate : '';
-    const dateB = b.publishedDate && b.publishedDate.length === 10 ? b.publishedDate : '';
+  verifiedItems.sort((a, b) => {
+    const aDirect = a.roleTag === '辅导员专项公告' ? 1 : 0;
+    const bDirect = b.roleTag === '辅导员专项公告' ? 1 : 0;
+    if (aDirect !== bDirect) return bDirect - aDirect;
+    const a2027 = /2027/.test(a.title) ? 1 : 0;
+    const b2027 = /2027/.test(b.title) ? 1 : 0;
+    if (a2027 !== b2027) return b2027 - a2027;
+    const dateA = a.deadlineDate || (a.publishedDate?.length === 10 ? a.publishedDate : '');
+    const dateB = b.deadlineDate || (b.publishedDate?.length === 10 ? b.publishedDate : '');
     if (dateA !== dateB) return dateB.localeCompare(dateA);
     return (b.discoveredAt || '').localeCompare(a.discoveredAt || '');
   });
@@ -165,8 +273,8 @@ async function main() {
     updatedAt: nowIso,
     checkedCount: targets.length,
     reachableCount,
-    totalItems: Math.min(freshItems.length, 80),
-    items: freshItems.slice(0, 80),
+    totalItems: Math.min(verifiedItems.length, 50),
+    items: verifiedItems.slice(0, 50),
     hubStatuses,
   };
 
@@ -174,11 +282,11 @@ async function main() {
   fs.mkdirSync(path.dirname(absOut), { recursive: true });
   fs.writeFileSync(absOut, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(
-    `[CloudPatrol] Wrote ${payload.items.length} deduplicated Fujian items (${reachableCount}/${targets.length} reachable) to ${absOut}`,
+    `[CloudPatrol-CounselorOnly] Wrote ${payload.items.length} verified Fujian counselor items (${reachableCount}/${targets.length} reachable) to ${absOut}`,
   );
 }
 
 main().catch((err) => {
-  console.error('[CloudPatrol] Fatal error:', err);
+  console.error('[CloudPatrol-CounselorOnly] Fatal error:', err);
   process.exit(1);
 });

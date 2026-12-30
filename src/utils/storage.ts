@@ -13,7 +13,7 @@ import { SEED_QUESTIONS } from '../data/seedQuestions';
 import { SEED_SOURCES } from '../data/seedSources';
 
 const LOCAL_STORAGE_KEY = 'mindaotong_state_v4';
-const CLIENT_SCHEMA_VERSION = 6;
+const CLIENT_SCHEMA_VERSION = 7;
 
 export const DEFAULT_PROFILE: CandidateProfile = {
   education: '硕士研究生',
@@ -111,12 +111,17 @@ export function loadLocalFallback(): AppBootstrapData {
     let patrol = parsed.patrol ? { ...seed.patrol, ...parsed.patrol } : seed.patrol;
 
     if ((parsed.schemaVersion || 1) < CLIENT_SCHEMA_VERSION && parsed.notices?.length) {
-      const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel']);
-      const refreshSeedIds = new Set(['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling']);
+      const legacyIds = new Set(['smu-lyu-wyu-ndnu-2027', 'fzfu-2026-channel', 'gulou-wj-2027-b1']);
       const seedById = new Map(seed.notices.map((n) => [n.id, n]));
       const nextNotices = parsed.notices
         .filter((n) => !legacyIds.has(n.id))
-        .map((n) => (refreshSeedIds.has(n.id) && seedById.has(n.id) ? seedById.get(n.id)! : n));
+        .map((n) => {
+          const seedMatch = seedById.get(n.id);
+          if (seedMatch && (seedMatch.isDemo || ['fzfu-2027-jan', 'tjufz-2026-counselor', 'yeu-2026-rolling'].includes(n.id))) {
+            return seedMatch;
+          }
+          return n;
+        });
       const existingIds = new Set(nextNotices.map((n) => n.id));
       for (const sNotice of seed.notices) {
         if (!existingIds.has(sNotice.id)) nextNotices.push(sNotice);

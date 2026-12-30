@@ -72,6 +72,8 @@ export interface RecruitmentNotice {
   applyMethod?: string;
   dormDutyRequired?: boolean;
   noticeTypeLabel?: string;
+  expectedWindow?: string;
+  upcomingRank?: number;
   highlights: string[];
   summary: string;
   isRolling?: boolean;
@@ -178,6 +180,8 @@ export interface CloudFeedItem {
   title: string;
   url: string;
   publishedDate?: string;
+  deadlineDate?: string;
+  roleTag?: string;
   discoveredAt: string;
   matchedKeywords: string[];
 }

@@ -68,12 +68,12 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
                 {notice.employmentType}
               </span>
               {notice.isDemo ? (
-                <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] border border-amber-200">
-                  招考参考示例
+                <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#0F52BA] text-[11px] border border-blue-200 font-semibold">
+                  即将报名 · {notice.expectedWindow || '预计春招发布'}
                 </span>
               ) : (
                 <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] border border-emerald-200 font-semibold">
-                  真实渠道 / 常年近期
+                  {notice.isRolling ? '真实常年投递通道' : '真实在招公告'}
                 </span>
               )}
             </div>
@@ -166,7 +166,14 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
               <Calendar className="w-4 h-4 text-[#0F52BA]" />
               <span>关键时间节点</span>
             </div>
-            {notice.isRolling ? (
+            {notice.isDemo ? (
+              <div className="text-xs text-[#0F52BA] font-medium pt-1 leading-relaxed">
+                <strong>2027年预计报名期：{notice.expectedWindow || '春季 3月—5月'}</strong>
+                <span className="block text-slate-600 font-normal mt-0.5">
+                  当前尚未发布本批次具体报名截止日（按该校历年辅导员招考月份排期展示），建议提前备齐党员证明与主要学生干部证明，正式公告发出后第一时间在下方官网报名。
+                </span>
+              </div>
+            ) : notice.isRolling ? (
               <div className="text-xs text-emerald-700 font-medium pt-1">
                 本院校实行常年滚动/分批次招录（招满即止），请以官网或邮箱投递最新通知为准。
               </div>
