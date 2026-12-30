@@ -1,9 +1,1505 @@
 {
   "filterVersion": 2,
-  "updatedAt": null,
-  "checkedCount": 0,
-  "reachableCount": 0,
-  "totalItems": 0,
-  "items": [],
-  "hubStatuses": []
+  "updatedAt": "2026-12-30T07:04:43.809Z",
+  "checkedCount": 26,
+  "reachableCount": 12,
+  "totalItems": 80,
+  "items": [
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（十三）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261230_7275015.htm",
+      "publishedDate": "2026-12-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "宁德",
+      "title": "2026年宁德师范学院公开招聘博士高层次人才拟聘人员公示（九）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261229_7274271.htm",
+      "publishedDate": "2026-12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "龙岩",
+      "title": "2026年龙岩学院公开招聘高层次人才拟聘用人员公示（四）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261229_7274190.htm",
+      "publishedDate": "2026-12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "2026年莆田学院公开招聘博士高层次人才方案拟聘人员公示（十）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261224_7272420.htm",
+      "publishedDate": "2026-12-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（十二）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261224_7272228.htm",
+      "publishedDate": "2026-12-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "宁德",
+      "title": "2026年宁德师范学院公开招聘高层次人才拟聘人员公示（二）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261224_7272223.htm",
+      "publishedDate": "2026-12-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "宁德",
+      "title": "2026年宁德师范学院公开招聘工作人员拟聘人选公示（二）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261224_7271876.htm",
+      "publishedDate": "2026-12-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建医科大学附属协和医院公开招聘高层次人才方案拟聘用人员公示（五）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261215_7266953.htm",
+      "publishedDate": "2026-12-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建医科大学公开招聘高层次人才方案拟聘用人员公示（六）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261215_7266946.htm",
+      "publishedDate": "2026-12-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建艺术职业学院公开招聘控制总量高层次人才拟聘人选公示（二）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261215_7266893.htm",
+      "publishedDate": "2026-12-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（十一）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261215_7266541.htm",
+      "publishedDate": "2026-12-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "宁德",
+      "title": "2026年宁德师范学院公开招聘高层次人才拟聘人员公示（一）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261215_7266383.htm",
+      "publishedDate": "2026-12-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "宁德",
+      "title": "2026年宁德师范学院公开招聘博士高层次人才拟聘人员公示（八）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261214_7266038.htm",
+      "publishedDate": "2026-12-14",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "福建事业编",
+      "city": "省直/全省",
+      "title": "2026年福建省市场监督管理局直属事业单位公开招聘高层次人才拟聘人员公示",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202612/t20261210_7261342.htm",
+      "publishedDate": "2026-12-10",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "事业单位",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（十）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256523.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "2026年莆田学院公开招聘博士高层次人才方案拟聘人员公示（九）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256521.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "2026年泉州师范学院公开招聘高层次人才拟聘人员公示（五）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256518.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（六）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256493.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建中医药大学高层次人才招聘公告拟聘人员公示（八）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256490.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建医科大学公开招聘高层次人才方案拟聘用人员公示（五）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261130_7256488.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（六）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/1130/c493a125353/page.htm",
+      "publishedDate": "2026-11-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建商学院公开招聘高层次人才拟聘人员公示（七）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261124_7254382.htm",
+      "publishedDate": "2026-11-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建医科大学附属第二医院2026年公开招聘高层次人才方案拟聘用人员公示（三）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261124_7254374.htm",
+      "publishedDate": "2026-11-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（九）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261124_7254373.htm",
+      "publishedDate": "2026-11-24",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "龙岩",
+      "title": "2026年龙岩学院公开招聘高层次人才拟聘用人员公示（三）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261119_7252593.htm",
+      "publishedDate": "2026-11-19",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建中医药大学附属第三人民医院公开招聘高层次人才方案拟聘人员公示（三）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261119_7252592.htm",
+      "publishedDate": "2026-11-19",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建省农业科学院2026年公开招聘博士研究生拟聘人选的公示（三）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261117_7250903.htm",
+      "publishedDate": "2026-11-17",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建商学院公开招聘高层次人才拟聘人员公示（六）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261117_7250878.htm",
+      "publishedDate": "2026-11-17",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（八）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261111_7248202.htm",
+      "publishedDate": "2026-11-11",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "2026年福建医科大学公开招聘高层次人才方案拟聘用人员公示（四）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261109_7246635.htm",
+      "publishedDate": "2026-11-09",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "大学",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cueW",
+      "sourceId": "src-yeu",
+      "sourceName": "仰恩大学官网",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "关于组织参加2026年秋季厦门(思明)城市引才推介暨校园招聘会的通知",
+      "url": "https://www.yeu.edu.cn/2026/1110/c771a59392/page.htm",
+      "publishedDate": "2026-11-09",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc3QuZn",
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "city": "三明",
+      "title": "2026年三明学院公开招聘高层次人才拟聘人员公示（七）",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/202611/t20261106_7245856.htm",
+      "publishedDate": "2026-11-06",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "拟聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（五）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/1027/c493a124440/page.htm",
+      "publishedDate": "2026-10-23",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（四）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0929/c493a123840/page.htm",
+      "publishedDate": "2026-09-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（三）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0819/c493a122969/page.htm",
+      "publishedDate": "2026-08-17",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（二）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0804/c493a122873/page.htm",
+      "publishedDate": "2026-07-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建江夏学院公开招聘博士高层次人才拟聘人员公示（一）",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0717/c493a122741/page.htm",
+      "publishedDate": "2026-07-17",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福建江夏学院关于2026年公开招聘工作人员面试资格复审等有关事项...",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0515/c493a121070/page.htm",
+      "publishedDate": "2026-05-15",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福建江夏学院2026年博士高层次人才招聘公告",
+      "url": "https://rsc.fjjxu.edu.cn/2026/0402/c2784a119519/page.htm",
+      "publishedDate": "2026-03-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2025年福建江夏学院招聘具有博士学位教师",
+      "url": "https://rsc.fjjxu.edu.cn/2025/0313/c2784a111182/page.htm",
+      "publishedDate": "2025-03-13",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "仰恩大学2027年公开招聘继续教育学院工作人员启事",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456665.html",
+      "publishedDate": "12-30",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院",
+        "大学",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建医科大学公共卫生学院2026年关于公开招聘学系主任的公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/374976.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院",
+        "大学",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州工商学院（原福建农林大学东方学院）2026年英语、法学、会计学、互联网金融教师招聘公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/153.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "厦门大学嘉庚学院2026-2027学年人才招聘启事",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/11430.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "热招 阳光学院 2027年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/585.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建医科大学 2026年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/254_a.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "莆田学院 2026年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/581.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福耀科技大学教师招聘公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/234529.html",
+      "publishedDate": "12-18",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "龙岩",
+      "title": "龙岩学院 2026年公开招聘高层次人才方案",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/386396.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州理工学院 2026年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/99.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "厦门华厦学院 2027年招聘简章",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/386781.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "简章"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "福建水利电力职业技术学院 2026年公开招聘总量控制高层次人才方案",
+      "url": "https://www.gaoxiaojob.com/company/detail/35113.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "泉州职业技术大学 2026年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/109.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州外语外贸学院 2027年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/553.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "仰恩大学 2027年招聘公告",
+      "url": "https://www.gaoxiaojob.com/company/detail/12119_a.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州墨尔本理工职业学院 2026年人才招聘启事",
+      "url": "https://www.gaoxiaojob.com/company/detail/47.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州工商学院 2026年招聘启事 \">",
+      "url": "https://www.gaoxiaojob.com/company/detail/67.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "省直/全省",
+      "title": "阳光学院运动与健康学院2026年教学副院长招聘启事",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/407697.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "仰恩大学2027年招聘启事（自然科学类）",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/455327.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "大学"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "泉州",
+      "title": "泉州华光职业学院2026年人才招聘启事",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/369642.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "启事",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福州软件职业技术学院 2026年招聘信息",
+      "url": "https://www.gaoxiaojob.com/company/detail/101.html",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "学院"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "福建省莆田哲理中学2026年招聘紧缺学科教师公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456512.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "漳州",
+      "title": "福建省漳州市国资委关于2027年招聘高校毕业生公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456631.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "厦门",
+      "title": "安费诺电子装配(厦门)有限公司2026人才招聘公告",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/426025.html",
+      "publishedDate": "12-25",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "福建省莆田市仙游县2027年公开考核招聘26名新任教师方案",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456608.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "福建省莆田市涵江区2027年考核招聘20名新任教师方案（一）",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456607.html",
+      "publishedDate": "12-29",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "福建省莆田市荔城区2027年公开考核招聘42名新任教师方案",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456304.html",
+      "publishedDate": "12-28",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly93d3cuZ2",
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "city": "莆田",
+      "title": "福建省莆田市涵江区2027年公开考核招聘新任教师方案",
+      "url": "https://www.gaoxiaojob.com/announcement/detail/456205.html",
+      "publishedDate": "12-28",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MubW",
+      "sourceId": "src-mnnu",
+      "sourceName": "闽南师范大学人事处",
+      "examTrack": "高校辅导员",
+      "city": "漳州",
+      "title": "2026年闽南师范大学引进高层次人才招聘方案",
+      "url": "https://rsc.mnnu.edu.cn/info/1004/5365.htm",
+      "publishedDate": "03-18",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MubW",
+      "sourceId": "src-mnnu",
+      "sourceName": "闽南师范大学人事处",
+      "examTrack": "高校辅导员",
+      "city": "漳州",
+      "title": "教师工作部（人事处、离退休干部管理处）面向2026届毕业生公开招聘管理助理公告",
+      "url": "https://rsc.mnnu.edu.cn/info/1005/5605.htm",
+      "publishedDate": "06-09",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "[2023-08-28] 2023年福建江夏学院公开招聘博士辅导员工作方案",
+      "url": "https://rsc.fjjxu.edu.cn/2023/0828/c2784a103669/page.htm",
+      "publishedDate": "08-28",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "[2022-07-04] 2022年福建江夏学院公开招聘具有博士学位辅导员、行政管理、教学...",
+      "url": "https://rsc.fjjxu.edu.cn/2022/0704/c2784a103670/page.htm",
+      "publishedDate": "07-04",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "辅导员",
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "[2024-06-12] 关于《2024年福建江夏学院公开招聘编外教师方案》的补充公告",
+      "url": "https://rsc.fjjxu.edu.cn/2024/0612/c2784a106142/page.htm",
+      "publishedDate": "06-12",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘",
+        "公告"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "[2024-01-19] 2024年福建江夏学院公开招聘编外教师方案",
+      "url": "https://rsc.fjjxu.edu.cn/2024/0903/c2784a107352/page.htm",
+      "publishedDate": "01-19",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjbu",
+      "sourceName": "福建商学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "福建商学院2025年公开招聘工作人员面试资格复审... 根据《2025年福建省省属事业单位公开招聘工作人员方案一》、《关于2025年福建省省属事业单位公开招聘工...",
+      "url": "https://rsc.fjbu.edu.cn/info/1004/10392.htm",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘",
+        "事业单位"
+      ]
+    },
+    {
+      "id": "cf-aHR0cDovL3JzdC5mdW",
+      "sourceId": "src-fjbu",
+      "sourceName": "福建商学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "2026年福建商学院公开招聘高层次人才方案",
+      "url": "http://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/gccrczpfa/202606/t20260603_7155556.htm",
+      "publishedDate": "05-21",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘",
+        "公开招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9yc2MuZm",
+      "sourceId": "src-fjbu",
+      "sourceName": "福建商学院人事处",
+      "examTrack": "高校辅导员",
+      "city": "福州",
+      "title": "我校参加第五届“榕博汇”高校毕业生招聘会",
+      "url": "https://rsc.fjbu.edu.cn/info/1020/6272.htm",
+      "publishedDate": "08-18",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "招聘"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9rc2JtLm",
+      "sourceId": "src-hxrc",
+      "sourceName": "中国海峡人才网（企事业单位公开招聘平台）",
+      "examTrack": "福建事业编",
+      "city": "宁德",
+      "title": "宁德东侨招商服务有限公司2026年公开招聘工作人员公告",
+      "url": "https://ksbm.hxrc.com/PG/SHOW.ASPX?ID=116788",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "公开招聘",
+        "招聘",
+        "公告",
+        "工作人员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9rc2JtLm",
+      "sourceId": "src-hxrc",
+      "sourceName": "中国海峡人才网（企事业单位公开招聘平台）",
+      "examTrack": "福建事业编",
+      "city": "宁德",
+      "title": "宁德市城建集团有限公司2026年公开招聘工作人员公告",
+      "url": "https://ksbm.hxrc.com/PG/SHOW.ASPX?ID=116715",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "公开招聘",
+        "招聘",
+        "公告",
+        "工作人员"
+      ]
+    },
+    {
+      "id": "cf-aHR0cHM6Ly9rc2JtLm",
+      "sourceId": "src-hxrc",
+      "sourceName": "中国海峡人才网（企事业单位公开招聘平台）",
+      "examTrack": "福建事业编",
+      "city": "宁德",
+      "title": "（资格复审通知）宁德市城建集团有限公司2026年公开招聘工作人员参加资格复审考生名单公示",
+      "url": "https://ksbm.hxrc.com/PG/SHOW.ASPX?ID=116847",
+      "discoveredAt": "2026-12-30T07:04:43.809Z",
+      "matchedKeywords": [
+        "公开招聘",
+        "招聘",
+        "工作人员"
+      ]
+    }
+  ],
+  "hubStatuses": [
+    {
+      "sourceId": "src-fjsrs-sy",
+      "sourceName": "福建省人社厅 · 事业单位公开招聘方案专栏",
+      "examTrack": "福建事业编",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpfa/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fjsrs-zpgs",
+      "sourceName": "福建省人社厅 · 省属高校与事业单位招聘动态栏",
+      "examTrack": "高校辅导员",
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sydwrczp/zpgs/",
+      "status": "ok",
+      "foundCount": 30
+    },
+    {
+      "sourceId": "src-fjksbm",
+      "sourceName": "福建考试报名网（高校/事业单位统招报名系统）",
+      "examTrack": "高校辅导员",
+      "url": "http://www.fjksbm.com/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接超时"
+    },
+    {
+      "sourceId": "src-gaoxiaojob",
+      "sourceName": "高校人才网（福建高校辅导员招聘平台）",
+      "examTrack": "高校辅导员",
+      "url": "https://www.gaoxiaojob.com/",
+      "status": "ok",
+      "foundCount": 28
+    },
+    {
+      "sourceId": "src-fjgwy",
+      "sourceName": "福建省公务员考试录用网（省考官方主站）",
+      "examTrack": "福建省考",
+      "url": "https://gwykl.fujian.gov.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-fj99-sy",
+      "sourceName": "福建就业网（高校毕业生与事业单位招考平台）",
+      "examTrack": "福建事业编",
+      "url": "https://www.fj99.org.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-hxrc",
+      "sourceName": "中国海峡人才网（企事业单位公开招聘平台）",
+      "examTrack": "福建事业编",
+      "url": "https://ksbm.hxrc.com/",
+      "status": "ok",
+      "foundCount": 14
+    },
+    {
+      "sourceId": "src-fzrsrc",
+      "sourceName": "福州人事人才网（福州市企事业单位公开招聘）",
+      "examTrack": "福建事业编",
+      "url": "https://www.fzrsrc.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-fzrsj",
+      "sourceName": "福州市人力资源和社会保障局",
+      "examTrack": "福建事业编",
+      "url": "https://rsj.fuzhou.gov.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-xmrsj",
+      "sourceName": "厦门市人力资源和社会保障局",
+      "examTrack": "福建事业编",
+      "url": "https://hrss.xm.gov.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-qzrsj",
+      "sourceName": "泉州市人力资源和社会保障局",
+      "examTrack": "福建事业编",
+      "url": "https://rsj.quanzhou.gov.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-xmu",
+      "sourceName": "厦门大学人才招聘网 / 人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://jobs.xmu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-hqu",
+      "sourceName": "华侨大学人才招聘网",
+      "examTrack": "高校辅导员",
+      "url": "https://jobs.hqu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-fjnu",
+      "sourceName": "福建师范大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjnu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接超时"
+    },
+    {
+      "sourceId": "src-fafu",
+      "sourceName": "福建农林大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fafu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-jmu",
+      "sourceName": "集美大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.jmu.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "sourceId": "src-mnnu",
+      "sourceName": "闽南师范大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.mnnu.edu.cn/",
+      "status": "ok",
+      "foundCount": 2
+    },
+    {
+      "sourceId": "src-fjut",
+      "sourceName": "福建理工大学人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjut.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-qztc",
+      "sourceName": "泉州师范学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.qztc.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ENOTFOUND)"
+    },
+    {
+      "sourceId": "src-xmut",
+      "sourceName": "厦门理工学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.xmut.edu.cn/",
+      "status": "error",
+      "foundCount": 0,
+      "message": "连接受限 (ETIMEDOUT)"
+    },
+    {
+      "sourceId": "src-fjjxu",
+      "sourceName": "福建江夏学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjjxu.edu.cn/",
+      "status": "ok",
+      "foundCount": 14
+    },
+    {
+      "sourceId": "src-fjbu",
+      "sourceName": "福建商学院人事处",
+      "examTrack": "高校辅导员",
+      "url": "https://rsc.fjbu.edu.cn/",
+      "status": "ok",
+      "foundCount": 3
+    },
+    {
+      "sourceId": "src-fdzcxy",
+      "sourceName": "福州大学至诚学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.fdzcxy.edu.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-fzfu",
+      "sourceName": "福州外语外贸学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.fzfu.com/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-xit",
+      "sourceName": "厦门工学院官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.xit.edu.cn/",
+      "status": "empty",
+      "foundCount": 0,
+      "message": "静态HTML未检出新链接（可能为JS动态渲染）"
+    },
+    {
+      "sourceId": "src-yeu",
+      "sourceName": "仰恩大学官网",
+      "examTrack": "高校辅导员",
+      "url": "https://www.yeu.edu.cn/",
+      "status": "ok",
+      "foundCount": 1
+    }
+  ]
 }

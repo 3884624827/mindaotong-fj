@@ -24,13 +24,16 @@ function parseArgs(argv) {
 }
 
 function inferTrack(title, fallbackTrack) {
-  if (/辅导员|学生工作|思政|学院|大学|高职|职业技术/.test(title)) {
+  if (/辅导员|学生工作|思政/.test(title)) {
     return '高校辅导员';
   }
   if (/公务员|选调生|参公|考试录用公务员/.test(title)) {
     return '福建省考';
   }
-  if (/事业单位|编外|卫健|教育局|人社|医院/.test(title)) {
+  if (/(?:大学|学院|高职|职业技术)/.test(title) && !/医院|附属中学|中学|小学|公司/.test(title)) {
+    return '高校辅导员';
+  }
+  if (/事业单位|编外|卫健|教育局|人社|医院|中学|教师|国资委|集团|公司/.test(title)) {
     return '福建事业编';
   }
   return fallbackTrack;
@@ -47,7 +50,7 @@ function inferCity(title, fallbackCity) {
   return fallbackCity === '省属统招' ? '省直/全省' : fallbackCity;
 }
 
-const FEED_FILTER_VERSION = 2;
+const FEED_FILTER_VERSION = 3;
 
 function loadPreviousItems(prevPath, outPath) {
   for (const candidate of [prevPath, outPath]) {
@@ -138,13 +141,22 @@ async function main() {
     }
   }
 
+  function itemScore(item) {
+    let s = 0;
+    const isPublicity = /拟聘|公示|资格复审|成绩/.test(item.title);
+    if (!isPublicity) s += 100;
+    if (/辅导员/.test(item.title)) s += 40;
+    if (/2027/.test(item.title)) s += 25;
+    if (item.examTrack === '高校辅导员' && !isPublicity) s += 15;
+    return s;
+  }
+
   freshItems.sort((a, b) => {
-    const aCounselor = a.examTrack === '高校辅导员' ? 1 : 0;
-    const bCounselor = b.examTrack === '高校辅导员' ? 1 : 0;
+    const scoreDiff = itemScore(b) - itemScore(a);
+    if (scoreDiff !== 0) return scoreDiff;
     const dateA = a.publishedDate && a.publishedDate.length === 10 ? a.publishedDate : '';
     const dateB = b.publishedDate && b.publishedDate.length === 10 ? b.publishedDate : '';
     if (dateA !== dateB) return dateB.localeCompare(dateA);
-    if (aCounselor !== bCounselor) return bCounselor - aCounselor;
     return (b.discoveredAt || '').localeCompare(a.discoveredAt || '');
   });
 
